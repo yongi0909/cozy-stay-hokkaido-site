@@ -10,6 +10,7 @@ const jpNavItems = [
   { href: "/jigyou-naiyo", label: "事業内容" },
   { href: "/shukuhaku-shisetsu", label: "宿泊施設一覧" },
   { href: "/unei-taisei", label: "運営体制" },
+  { href: "/unei-daikou", label: "オーナー様へ" },
   { href: "/otoiawase", label: "お問い合わせ" },
 ];
 
@@ -19,6 +20,7 @@ const enNavItems = [
   { href: "/en/business", label: "Business" },
   { href: "/en/properties", label: "Properties" },
   { href: "/en/operations", label: "Operations" },
+  { href: "/en/owners", label: "For Owners" },
   { href: "/en/contact", label: "Contact" },
 ];
 

@@ -3,6 +3,7 @@ import SectionTitle from "@/components/SectionTitle";
 import PropertyCard from "@/components/PropertyCard";
 import PropertyCardWithSlider from "@/components/PropertyCardWithSlider";
 import { properties } from "@/data/properties";
+import { FACILITY_COUNTS } from "@/data/stats";
 
 export default function ShukuhakuShisetsuPage() {
   const sapporoProps = properties.filter((p) => p.area === "sapporo");
@@ -13,7 +14,7 @@ export default function ShukuhakuShisetsuPage() {
       <PageHeader
         label="PROPERTIES"
         title="宿泊施設一覧"
-        description={<>当社が北海道で運営する全{properties.length}室の宿泊施設をご紹介します。<br />各施設のページより詳細・ご予約のご確認が可能です。</>}
+        description={<>当社が北海道で運営する宿泊施設（全{FACILITY_COUNTS.hokkaido}施設）をご紹介します。<br />各施設のページより詳細・ご予約のご確認が可能です。</>}
       />
 
       {/* Summary bar */}
@@ -24,9 +25,9 @@ export default function ShukuhakuShisetsuPage() {
               style={{ fontFamily: "var(--font-serif)" }}
               className="text-white text-3xl font-semibold"
             >
-              {properties.length}
+              {FACILITY_COUNTS.hokkaido}
             </span>
-            <span className="text-white/60 text-sm ml-1.5 font-sans">室</span>
+            <span className="text-white/60 text-sm ml-1.5 font-sans">施設</span>
             <p className="text-gold-400 text-xs font-sans mt-0.5">総運営施設数</p>
           </div>
           <div className="w-px h-10 bg-white/10 hidden sm:block" />
@@ -35,9 +36,9 @@ export default function ShukuhakuShisetsuPage() {
               style={{ fontFamily: "var(--font-serif)" }}
               className="text-white text-3xl font-semibold"
             >
-              {sapporoProps.length}
+              {FACILITY_COUNTS.sapporo}
             </span>
-            <span className="text-white/60 text-sm ml-1.5 font-sans">室</span>
+            <span className="text-white/60 text-sm ml-1.5 font-sans">施設</span>
             <p className="text-gold-400 text-xs font-sans mt-0.5">札幌エリア</p>
           </div>
           <div className="w-px h-10 bg-white/10 hidden sm:block" />
@@ -46,10 +47,10 @@ export default function ShukuhakuShisetsuPage() {
               style={{ fontFamily: "var(--font-serif)" }}
               className="text-white text-3xl font-semibold"
             >
-              {asahikawaProps.length}
+              {FACILITY_COUNTS.asahikawaHigashikawa}
             </span>
-            <span className="text-white/60 text-sm ml-1.5 font-sans">室</span>
-            <p className="text-gold-400 text-xs font-sans mt-0.5">旭川エリア</p>
+            <span className="text-white/60 text-sm ml-1.5 font-sans">施設</span>
+            <p className="text-gold-400 text-xs font-sans mt-0.5">旭川・東川エリア</p>
           </div>
         </div>
       </div>
@@ -61,7 +62,7 @@ export default function ShukuhakuShisetsuPage() {
             <SectionTitle
               label="SAPPORO"
               title="札幌エリア"
-              description="札幌市内に23室を展開。中島公園・白石区本郷通り・東区・円山エリアにわたります。"
+              description="札幌市内に23施設を展開。中島公園・白石区本郷通り・東区・円山エリアにわたります。"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -82,8 +83,8 @@ export default function ShukuhakuShisetsuPage() {
           <div className="mb-12">
             <SectionTitle
               label="ASAHIKAWA"
-              title="旭川エリア"
-              description="旭川市内及び近郊に3室を展開。大雪山系を望む自然豊かな環境の施設です。"
+              title="旭川・東川エリア"
+              description="旭川・東川エリアに6施設を展開。大雪山系を望む自然豊かな環境の施設です。"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

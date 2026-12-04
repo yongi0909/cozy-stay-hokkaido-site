@@ -1,0 +1,553 @@
+import Image from "next/image";
+import SectionTitle from "@/components/SectionTitle";
+import OwnerInquiryForm from "@/components/owners/OwnerInquiryForm";
+import {
+  FIRST_ROUND_PER_AREA,
+  KANRI_REGISTRATION,
+  OWNER_AREAS,
+  OWNER_PRICING,
+  OWNER_SLOTS,
+  OWNER_STATS,
+} from "@/data/owners";
+import { AREA_LABEL, type InquiryLang } from "@/lib/ownerInquiry";
+
+const yen = (amount: number) => amount.toLocaleString("en-US");
+const { facilities, ownFacilities, entrustedFacilities, reviews, rating, asOf } = OWNER_STATS;
+const price = OWNER_PRICING;
+
+/* 文言は日本語・英語をここで並べて管理する。数字は src/data/owners.ts から読む。 */
+const copy = {
+  ja: {
+    heroLabel: "FOR OWNERS",
+    heroService: "民泊・旅館業の運営代行・清掃代行｜札幌・旭川・宮古島",
+    heroCatch: [
+      `運営${facilities}施設すべてがAirbnbゲストチョイス。`,
+      "その運営を、札幌・旭川・宮古島でお預かりします。",
+    ],
+    heroBadge: `第1期募集：各エリア${FIRST_ROUND_PER_AREA}施設`,
+    heroCta: "無料で相談する",
+    heroSub: "料金の目安を見る",
+    heroAlt: "札幌の街並み",
+
+    statsLabel: "TRACK RECORD",
+    statsTitle: "運営実績",
+    stats: [
+      {
+        value: String(facilities),
+        unit: "施設",
+        label: "運営施設数",
+        note: `自社${ownFacilities}・お預かり${entrustedFacilities}`,
+      },
+      { value: reviews, unit: "件超", label: "Airbnbレビュー件数", note: "実績累計" },
+      { value: rating, unit: "/ 5.00", label: "Airbnb平均評価", note: "ゲスト総合評価" },
+    ],
+    statsGuest: `運営する全${facilities}施設が、Airbnbの「ゲストチョイス」に選ばれています。`,
+    statsAsOf: `${asOf.ja}時点`,
+
+    reasonsLabel: "WHY US",
+    reasonsTitle: "選ばれる理由",
+    reasons: [
+      {
+        title: "旅行者の感覚を、運営に",
+        body: "代表は海外在住で、海外経験が長い旅行者です。インバウンドを含む旅行者の感覚を、日々の運営に反映しています。",
+      },
+      {
+        title: "各エリアに現地チーム",
+        body: "札幌・旭川・宮古島それぞれに現地チームがいます。予約対応から清掃まで、自社で行います。",
+      },
+      {
+        title: "外国人オーナー様には英語で対応",
+        body: "外国人オーナー様とのやり取りは、メール・チャットで英語対応いたします。",
+      },
+    ],
+
+    pricingLabel: "PRICING",
+    pricingTitle: "料金の目安",
+    pricingNote: "表示はすべて税別です。詳細は、お問い合わせ後に料金表をお送りします。",
+    pricing: [
+      { item: "運営代行", value: `ゲスト総支払額の${price.managementRatePercent}%`, note: "" },
+      { item: "清掃", value: `1回 ${yen(price.cleaningFromYen)}円〜`, note: "間取り・広さによります" },
+      { item: "稼働中物件の乗り換え", value: `初期費用 ${yen(price.switchInitialYen)}円`, note: "" },
+      { item: "新規立ち上げ", value: `${price.launchInitialYen / 10000}万円`, note: "" },
+      { item: "清掃のみ", value: `1回 ${yen(price.cleaningOnlyFromYen)}円〜`, note: "札幌限定" },
+      { item: "リネン・アメニティ", value: "別途", note: "" },
+    ],
+
+    slotsLabel: "AVAILABILITY",
+    slotsTitle: "受付枠（運営代行）",
+    slotsDesc: `第1期は、各エリア${FIRST_ROUND_PER_AREA}施設まで運営代行をお受けします。`,
+    slotLeft: "残り",
+    slotUnit: "枠",
+    slotFull: "満枠",
+    slotsNote: "清掃のみの受託は札幌エリアのみで、枠の制限はありません。",
+
+    flowLabel: "PROCESS",
+    flowTitle: "ご契約までの流れ",
+    flows: [
+      {
+        title: "稼働中の物件を乗り換える場合",
+        steps: ["無料診断", "切替日の調整", "撮影・掲載", "運営開始"],
+        note: "空白日なしで切り替えます。",
+      },
+      {
+        title: "新規に立ち上げる場合",
+        steps: ["ご相談", "収支診断", "設営・撮影", "掲載", "運営開始"],
+        note: "",
+      },
+    ],
+
+    faqLabel: "FAQ",
+    faqTitle: "よくある質問",
+    faqs: [
+      {
+        q: "契約期間と解約について教えてください。",
+        a: "契約期間は1年で、自動更新です。解約をご希望の場合は、3か月前までにお知らせください。",
+      },
+      {
+        q: "精算はどのように行われますか。",
+        a: "月末締め・翌月20日送金です。毎月、月次レポートをお送りします。",
+      },
+      {
+        q: "民泊新法と旅館業、どちらの物件でも依頼できますか。",
+        a: "はい。民泊新法（住宅宿泊事業）・旅館業、どちらの物件もご相談いただけます。",
+      },
+      {
+        q: "清掃だけを依頼することはできますか。",
+        a: "清掃のみのご依頼は、札幌エリアに限りお受けしています。",
+      },
+      {
+        q: "宮古島の物件はどこが担当しますか。",
+        a: "グループ会社の西原商事株式会社が担当します。",
+      },
+    ],
+
+    formLabel: "INQUIRY FORM",
+    formTitle: "お問い合わせフォーム",
+    formDesc: "物件の状況をお知らせください。担当者より、料金表を添えてご連絡いたします。",
+
+    companyLabel: "COMPANY",
+    companyTitle: "運営会社",
+    company: [
+      { term: "北海道の現地運営", desc: "COZY STAY北海道株式会社", sub: "" },
+      {
+        term: "住宅宿泊管理業者",
+        desc: "西原商事株式会社",
+        sub: `登録番号 第${KANRI_REGISTRATION.number}号（${KANRI_REGISTRATION.dateJa}登録）`,
+      },
+    ],
+    companyNote: "民泊新法（住宅宿泊事業法）の物件の管理受託契約は、西原商事株式会社が締結します。",
+  },
+
+  en: {
+    heroLabel: "FOR OWNERS",
+    heroService: "Vacation Rental Management & Cleaning | Sapporo, Asahikawa, Miyakojima",
+    heroCatch: [
+      `All ${facilities} properties we operate are Airbnb Guest Favorites. `,
+      "We bring the same management to your property in Sapporo, Asahikawa and Miyakojima.",
+    ],
+    heroBadge: `First intake: ${FIRST_ROUND_PER_AREA} properties per area`,
+    heroCta: "Request a free consultation",
+    heroSub: "See pricing",
+    heroAlt: "Sapporo cityscape",
+
+    statsLabel: "TRACK RECORD",
+    statsTitle: "Track Record",
+    stats: [
+      {
+        value: String(facilities),
+        unit: " properties",
+        label: "Properties Operated",
+        note: `${ownFacilities} owned · ${entrustedFacilities} managed for owners`,
+      },
+      { value: reviews, unit: "+", label: "Airbnb Reviews", note: "Cumulative total" },
+      { value: rating, unit: " / 5.00", label: "Average Airbnb Rating", note: "Overall guest score" },
+    ],
+    statsGuest: `All ${facilities} properties we operate hold Airbnb's Guest Favorite badge.`,
+    statsAsOf: `As of ${asOf.en}`,
+
+    reasonsLabel: "WHY US",
+    reasonsTitle: "Why Owners Choose Us",
+    reasons: [
+      {
+        title: "Run from a traveler's point of view",
+        body: "Our CEO lives overseas and has spent many years abroad as a traveler. That perspective, including that of inbound visitors to Japan, shapes how we run each property.",
+      },
+      {
+        title: "A local team in every area",
+        body: "We have our own local teams in Sapporo, Asahikawa and Miyakojima. From guest messaging to cleaning, the work is done in-house.",
+      },
+      {
+        title: "English support for overseas owners",
+        body: "We communicate with international owners in English by email and chat.",
+      },
+    ],
+
+    pricingLabel: "PRICING",
+    pricingTitle: "Pricing Guide",
+    pricingNote: "All prices exclude tax. We will send the full price list after you contact us.",
+    pricing: [
+      { item: "Full management", value: `${price.managementRatePercent}% of the total amount paid by guests`, note: "" },
+      { item: "Cleaning", value: `From ¥${yen(price.cleaningFromYen)} per clean`, note: "Depends on layout and size" },
+      { item: "Switching an operating property", value: `¥${yen(price.switchInitialYen)} setup fee`, note: "" },
+      { item: "New launch", value: `¥${yen(price.launchInitialYen)}`, note: "" },
+      { item: "Cleaning only", value: `From ¥${yen(price.cleaningOnlyFromYen)} per clean`, note: "Sapporo only" },
+      { item: "Linen and amenities", value: "Charged separately", note: "" },
+    ],
+
+    slotsLabel: "AVAILABILITY",
+    slotsTitle: "Openings (Full Management)",
+    slotsDesc: `In this first intake we accept up to ${FIRST_ROUND_PER_AREA} properties per area for full management.`,
+    slotLeft: "",
+    slotUnit: " left",
+    slotFull: "Full",
+    slotsNote: "Cleaning-only service is offered in Sapporo only, with no limit on the number of properties.",
+
+    flowLabel: "PROCESS",
+    flowTitle: "How It Works",
+    flows: [
+      {
+        title: "Switching a property already in operation",
+        steps: ["Free assessment", "Set the switch-over date", "Photography & listing", "Operations begin"],
+        note: "We switch over with no gap in your calendar.",
+      },
+      {
+        title: "Launching a new property",
+        steps: ["Consultation", "Revenue assessment", "Setup & photography", "Listing", "Operations begin"],
+        note: "",
+      },
+    ],
+
+    faqLabel: "FAQ",
+    faqTitle: "Frequently Asked Questions",
+    faqs: [
+      {
+        q: "What is the contract term, and how do I cancel?",
+        a: "The contract runs for one year and renews automatically. To cancel, please give us three months' notice.",
+      },
+      {
+        q: "How and when are payouts made?",
+        a: "Accounts are closed at the end of each month and your payout is sent on the 20th of the following month, together with a monthly report.",
+      },
+      {
+        q: "Do you handle both minpaku and hotel-licensed properties?",
+        a: "Yes. We can discuss properties under either the Private Lodging Business Act (minpaku) or the Hotel Business Act.",
+      },
+      {
+        q: "Can I ask for cleaning only?",
+        a: "Cleaning-only service is available in Sapporo only.",
+      },
+      {
+        q: "Who handles properties in Miyakojima?",
+        a: "Our group company, Nishihara Corporation, is in charge of Miyakojima.",
+      },
+    ],
+
+    formLabel: "INQUIRY FORM",
+    formTitle: "Inquiry Form",
+    formDesc: "Tell us about your property. We will reply by email with our price list.",
+
+    companyLabel: "COMPANY",
+    companyTitle: "Operating Companies",
+    company: [
+      { term: "Local operations in Hokkaido", desc: "COZY STAY HOKKAIDO Co., Ltd.", sub: "" },
+      {
+        term: "Registered Private Lodging Administrator",
+        desc: "Nishihara Corporation",
+        sub: `Registration No. ${KANRI_REGISTRATION.number} (registered ${KANRI_REGISTRATION.dateEn})`,
+      },
+    ],
+    companyNote:
+      "For properties operated under the Private Lodging Business Act (minpaku), the management agreement is concluded with Nishihara Corporation",
+  },
+};
+
+const reasonIcons = [
+  // globe
+  <svg key="globe" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+  </svg>,
+  // map pin
+  <svg key="pin" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>,
+  // chat
+  <svg key="chat" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+  </svg>,
+];
+
+const serif = { fontFamily: "var(--font-serif)" };
+
+export default function OwnersPage({ lang }: { lang: InquiryLang }) {
+  const t = copy[lang];
+
+  return (
+    <>
+      {/* ── Hero ── */}
+      <div className="relative w-full overflow-hidden">
+        <Image
+          src="/images/business/main-visual2.jpg"
+          alt={t.heroAlt}
+          fill
+          className="object-cover object-center"
+          priority
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-navy-900/70" />
+        <div className="relative px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-24">
+          <div className="max-w-7xl w-full mx-auto">
+            <p className="text-gold-400 text-xs tracking-[0.35em] uppercase font-sans mb-3">
+              {t.heroLabel}
+            </p>
+            <h1 className="text-white/90 text-sm sm:text-base font-medium font-sans tracking-wide leading-relaxed">
+              {t.heroService}
+            </h1>
+            <p
+              style={serif}
+              className="mt-5 text-white text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide leading-snug sm:leading-snug lg:leading-snug max-w-4xl"
+            >
+              {t.heroCatch[0]}
+              <br className="hidden sm:block" />
+              {t.heroCatch[1]}
+            </p>
+            <div className="mt-6 w-12 h-px bg-gold-400" />
+            <p className="mt-6 inline-block border border-gold-400 text-gold-300 text-sm font-medium font-sans tracking-wider px-4 py-2">
+              {t.heroBadge}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#inquiry"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold-500 text-white text-sm font-medium tracking-wider hover:bg-gold-600 transition-colors duration-200"
+              >
+                {t.heroCta}
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex items-center gap-2 px-8 py-3.5 text-white text-sm font-medium tracking-wider border border-white/60 hover:bg-white/10 transition-colors duration-200"
+              >
+                {t.heroSub}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Track record ── */}
+      <section className="bg-navy-800 py-14">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <p className="text-gold-400 text-xs tracking-[0.4em] uppercase font-sans text-center mb-3">
+            {t.statsLabel}
+          </p>
+          <h2 style={serif} className="text-white text-2xl lg:text-3xl font-semibold tracking-wide text-center mb-8">
+            {t.statsTitle}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {t.stats.map((stat) => (
+              <div key={stat.label} className="py-8 sm:py-6 px-6 text-center">
+                <div className="flex items-end justify-center gap-1">
+                  <span style={serif} className="text-white text-4xl lg:text-5xl font-semibold tracking-tight">
+                    {stat.value}
+                  </span>
+                  <span className="text-white/70 text-lg font-sans pb-1">{stat.unit}</span>
+                </div>
+                <p className="text-gold-400 text-sm font-medium mt-2 mb-1 font-sans tracking-wide">
+                  {stat.label}
+                </p>
+                <p className="text-white/50 text-xs font-sans">{stat.note}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 border border-gold-500/50 px-5 py-5 text-center">
+            <p style={serif} className="text-white text-base sm:text-lg font-semibold leading-relaxed">
+              {t.statsGuest}
+            </p>
+            <p className="text-white/50 text-xs font-sans mt-2">{t.statsAsOf}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Reasons ── */}
+      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-b border-cream-200">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.reasonsLabel} title={t.reasonsTitle} />
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {t.reasons.map((reason, i) => (
+              <div key={reason.title} className="bg-white border border-cream-200 p-6">
+                <div className="text-gold-500 mb-4">{reasonIcons[i]}</div>
+                <h3 style={serif} className="text-navy-800 text-base font-semibold mb-3 leading-snug">
+                  {reason.title}
+                </h3>
+                <p className="text-gray-500 text-sm leading-relaxed font-sans">{reason.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Pricing ── */}
+      <section id="pricing" className="bg-white py-20 px-5 sm:px-8 lg:px-10 scroll-mt-16 lg:scroll-mt-20">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.pricingLabel} title={t.pricingTitle} description={t.pricingNote} />
+          <dl className="mt-10 border-t border-cream-200">
+            {t.pricing.map((row) => (
+              <div
+                key={row.item}
+                className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-5 border-b border-cream-200"
+              >
+                <dt className="sm:w-64 flex-shrink-0 text-sm text-navy-800 font-medium font-sans">
+                  {row.item}
+                  {row.note && (
+                    <span className="ml-2 text-xs text-gray-400 font-normal">
+                      {lang === "ja" ? `（${row.note}）` : `(${row.note})`}
+                    </span>
+                  )}
+                </dt>
+                <dd style={serif} className="text-navy-800 text-lg font-semibold">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ── Slots ── */}
+      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.slotsLabel} title={t.slotsTitle} description={t.slotsDesc} />
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {OWNER_AREAS.map((area) => {
+              const left = OWNER_SLOTS[area];
+              return (
+                <div key={area} className="bg-white border border-cream-200 overflow-hidden text-center">
+                  <div className="bg-navy-700 text-white px-5 py-3">
+                    <p className="text-gold-300 text-[10px] tracking-widest uppercase font-sans mb-0.5">AREA</p>
+                    <p style={serif} className="text-lg font-semibold">
+                      {AREA_LABEL[area][lang]}
+                    </p>
+                  </div>
+                  <div className="px-5 py-7">
+                    {left > 0 ? (
+                      <p className="flex items-end justify-center gap-1.5 text-navy-800">
+                        {t.slotLeft && <span className="text-sm font-sans pb-1.5">{t.slotLeft}</span>}
+                        <span style={serif} className="text-gold-500 text-5xl font-semibold leading-none">
+                          {left}
+                        </span>
+                        <span className="text-sm font-sans pb-1.5">{t.slotUnit}</span>
+                      </p>
+                    ) : (
+                      <p style={serif} className="text-gray-400 text-2xl font-semibold py-2">
+                        {t.slotFull}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-sm text-gray-500 font-sans leading-relaxed">
+            {lang === "ja" ? "※ " : "* "}
+            {t.slotsNote}
+          </p>
+        </div>
+      </section>
+
+      {/* ── Flow ── */}
+      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.flowLabel} title={t.flowTitle} />
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+            {t.flows.map((flow) => (
+              <div key={flow.title} className="border border-cream-200 p-6 sm:p-8">
+                <h3 style={serif} className="text-navy-800 text-lg font-semibold mb-6">
+                  {flow.title}
+                </h3>
+                <ol className="relative flex flex-col gap-4">
+                  <div className="absolute left-[19px] top-2 bottom-2 w-px bg-cream-200" aria-hidden="true" />
+                  {flow.steps.map((step, i) => (
+                    <li key={step} className="flex items-center gap-4">
+                      <span className="flex-shrink-0 w-10 h-10 bg-navy-800 flex items-center justify-center relative z-10">
+                        <span style={serif} className="text-gold-400 text-xs font-semibold">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </span>
+                      <span className="text-navy-800 text-sm font-medium font-sans">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+                {flow.note && (
+                  <p className="mt-6 bg-cream-50 border-l-2 border-gold-500 px-4 py-3 text-sm text-navy-800 font-medium font-sans">
+                    {flow.note}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.faqLabel} title={t.faqTitle} />
+          <dl className="mt-10 space-y-4">
+            {t.faqs.map((faq) => (
+              <div key={faq.q} className="bg-white border border-cream-200 p-6">
+                <dt className="flex items-start gap-3">
+                  <span style={serif} className="flex-shrink-0 text-gold-500 text-base font-semibold leading-relaxed">
+                    Q
+                  </span>
+                  <span style={serif} className="text-navy-800 text-base font-semibold leading-relaxed">
+                    {faq.q}
+                  </span>
+                </dt>
+                <dd className="flex items-start gap-3 mt-3">
+                  <span style={serif} className="flex-shrink-0 text-navy-500 text-base font-semibold leading-relaxed">
+                    A
+                  </span>
+                  <span className="text-gray-600 text-sm leading-relaxed font-sans pt-0.5">{faq.a}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ── Inquiry form ── */}
+      <section id="inquiry" className="bg-white py-20 px-5 sm:px-8 lg:px-10 scroll-mt-16 lg:scroll-mt-20">
+        <div className="max-w-3xl mx-auto">
+          <SectionTitle label={t.formLabel} title={t.formTitle} description={t.formDesc} />
+          <OwnerInquiryForm lang={lang} />
+        </div>
+      </section>
+
+      {/* ── Company ── */}
+      <section className="bg-cream-50 py-16 px-5 sm:px-8 lg:px-10 border-t border-cream-200">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.companyLabel} title={t.companyTitle} />
+          <dl className="mt-8 border-t border-cream-200">
+            {t.company.map((row) => (
+              <div
+                key={row.term}
+                className="flex flex-col sm:flex-row gap-1 sm:gap-6 py-5 border-b border-cream-200"
+              >
+                <dt className="sm:w-64 flex-shrink-0 text-xs text-gray-500 font-sans tracking-wide sm:pt-0.5">
+                  {row.term}
+                </dt>
+                <dd className="text-sm text-navy-800 font-medium font-sans leading-relaxed">
+                  {row.desc}
+                  {row.sub && <span className="block text-xs text-gray-500 font-normal mt-1">{row.sub}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-sm text-gray-600 font-sans leading-relaxed">{t.companyNote}</p>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -55,7 +55,7 @@ const services = [
       </svg>
     ),
     title: "Area Expansion (Sapporo & Asahikawa)",
-    body: "Currently operating 23 rooms in Sapporo and 3 rooms in Asahikawa. Each area has a dedicated manager, enabling responsive, community-based operations.",
+    body: "Currently operating 23 properties in Sapporo and 6 properties in the Asahikawa / Higashikawa area. Each area has a dedicated manager, enabling responsive, community-based operations.",
   },
 ];
 
@@ -179,11 +179,11 @@ export default function EnBusinessPage() {
                   Sapporo Area
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed font-sans mb-4">
-                  23 rooms across multiple neighborhoods in Sapporo, including Nakajima Koen, Chuo-ku, Hongo-dori, Higashi-ku, and Maruyama—conveniently located along the subway lines.
+                  23 properties across multiple neighborhoods in Sapporo, including Nakajima Koen, Chuo-ku, Hongo-dori, Higashi-ku, and Maruyama—conveniently located along the subway lines.
                 </p>
                 <div className="flex items-baseline gap-2 font-sans">
                   <span className="text-3xl font-serif text-navy-800">23</span>
-                  <span className="text-gray-500 text-sm">rooms in operation</span>
+                  <span className="text-gray-500 text-sm">properties in operation</span>
                 </div>
               </div>
             </div>
@@ -204,14 +204,14 @@ export default function EnBusinessPage() {
                   style={{ fontFamily: "var(--font-serif)" }}
                   className="text-navy-800 text-xl font-semibold mb-3"
                 >
-                  Asahikawa Area
+                  Asahikawa / Higashikawa Area
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed font-sans mb-4">
-                  3 rooms in Asahikawa city and the nearby town of Pippu. Ideal as a base for exploring Daisetsuzan National Park and Asahiyama Zoo.
+                  6 properties in the Asahikawa / Higashikawa area. Ideal as a base for exploring Daisetsuzan National Park and Asahiyama Zoo.
                 </p>
                 <div className="flex items-baseline gap-2 font-sans">
-                  <span className="text-3xl font-serif text-navy-800">3</span>
-                  <span className="text-gray-500 text-sm">rooms in operation</span>
+                  <span className="text-3xl font-serif text-navy-800">6</span>
+                  <span className="text-gray-500 text-sm">properties in operation</span>
                 </div>
               </div>
             </div>

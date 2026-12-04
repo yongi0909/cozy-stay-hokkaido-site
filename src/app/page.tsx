@@ -2,11 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroSlider from "@/components/HeroSlider";
 import SectionTitle from "@/components/SectionTitle";
+import { AIRBNB_STATS, FACILITY_COUNTS } from "@/data/stats";
 
 const kpis = [
-  { value: "33", unit: "室", label: "運営施設数", note: "グループ合計", subnote: "（北海道29室含む）" },
-  { value: "2,000", unit: "件以上", label: "Airbnbレビュー件数", note: "実績累計", subnote: "" },
-  { value: "4.97", unit: "/ 5.00", label: "Airbnb平均評価", note: "ゲスト総合評価", subnote: "" },
+  { value: String(FACILITY_COUNTS.group), unit: "施設", label: "運営施設数", note: "グループ合計", subnote: `（北海道${FACILITY_COUNTS.hokkaido}施設含む）` },
+  { value: AIRBNB_STATS.reviews, unit: "件超", label: "Airbnbレビュー件数", note: "実績累計", subnote: "" },
+  { value: AIRBNB_STATS.rating, unit: "/ 5.00", label: "Airbnb平均評価", note: "ゲスト総合評価", subnote: "" },
 ];
 
 const sections = [
@@ -26,7 +27,7 @@ const sections = [
     href: "/shukuhaku-shisetsu",
     label: "PROPERTIES",
     title: "宿泊施設一覧",
-    desc: "札幌・旭川エリア全33室の施設一覧",
+    desc: "札幌・旭川エリア全29施設の一覧",
   },
   {
     href: "/unei-taisei",
@@ -88,7 +89,7 @@ export default function HomePage() {
                   私たちは「ここに帰ってきたくなる宿」を理念に、北海道各地の宿泊施設を一貫して運営・管理しています。予約管理からゲスト対応、清掃管理まで、自社スタッフが責任を持って対応しています。
                 </p>
                 <p>
-                  2025年の設立以来、Airbnbを通じた2,000件以上の高評価レビューに裏付けられた運営実績を積み重ね、現在は札幌・旭川エリアにて29室を運営しています。
+                  2025年の設立以来、Airbnbを通じた2,100件超の高評価レビューに裏付けられた運営実績を積み重ね、現在は札幌・旭川エリアにて29施設を運営しています。
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">

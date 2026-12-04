@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/gaisha-gaiyo", 0.6, "monthly"),
     page("/jigyou-naiyo", 0.6, "monthly"),
     page("/unei-taisei", 0.6, "monthly"),
+    page("/unei-daikou", 0.8, "monthly"),
     page("/otoiawase", 0.5, "yearly"),
     page("/privacy-policy", 0.2, "yearly"),
     // English
@@ -38,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/en/company", 0.5, "monthly"),
     page("/en/business", 0.5, "monthly"),
     page("/en/operations", 0.5, "monthly"),
+    page("/en/owners", 0.7, "monthly"),
     page("/en/contact", 0.4, "yearly"),
     page("/en/privacy-policy", 0.2, "yearly"),
   ];

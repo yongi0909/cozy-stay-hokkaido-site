@@ -55,7 +55,7 @@ const services = [
       </svg>
     ),
     title: "エリア展開（札幌・旭川）",
-    body: "現在、札幌市内23室・旭川市内3室にて運営中。各エリアに専任マネージャーを配置し、地域密着型の迅速な対応体制を整えています。",
+    body: "現在、札幌23施設、旭川・東川エリア6施設を運営中。各エリアに専任マネージャーを配置し、地域密着型の迅速な対応体制を整えています。",
   },
 ];
 
@@ -108,7 +108,7 @@ export default function JigyouNaiyoPage() {
                 各施設の日常運営にとどまらず、予約管理・ゲストサポート・清掃手配・施設メンテナンスまでを一貫して自社で担うことで、安定した運営品質を維持しています。
               </p>
               <p>
-                Airbnbにおいて<strong className="text-navy-800 font-semibold">レビュー2,000件以上</strong>・平均評価<strong className="text-navy-800 font-semibold">スコア4.97</strong>という実績が示すとおり、高い顧客満足度を継続的に実現しています。これは、地域に密着したスタッフが誠実・丁寧に業務を遂行してきた結果です。
+                Airbnbにおいて<strong className="text-navy-800 font-semibold">レビュー2,100件超</strong>・平均評価<strong className="text-navy-800 font-semibold">スコア4.97</strong>という実績が示すとおり、高い顧客満足度を継続的に実現しています。これは、地域に密着したスタッフが誠実・丁寧に業務を遂行してきた結果です。
               </p>
             </div>
 
@@ -182,11 +182,11 @@ export default function JigyouNaiyoPage() {
                   札幌エリア
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed font-sans mb-4">
-                  中島公園・中央区・本郷通・東区・円山など、市内複数エリアにわたり23室を運営。地下鉄沿線の利便性の高い立地が中心です。
+                  中島公園・中央区・本郷通・東区・円山など、市内複数エリアにわたり23施設を運営。地下鉄沿線の利便性の高い立地が中心です。
                 </p>
                 <div className="flex items-baseline gap-2 font-sans">
                   <span className="text-3xl font-serif text-navy-800">23</span>
-                  <span className="text-gray-500 text-sm">室運営中</span>
+                  <span className="text-gray-500 text-sm">施設運営中</span>
                 </div>
               </div>
             </div>
@@ -207,14 +207,14 @@ export default function JigyouNaiyoPage() {
                   style={{ fontFamily: "var(--font-serif)" }}
                   className="text-navy-800 text-xl font-semibold mb-3"
                 >
-                  旭川エリア
+                  旭川・東川エリア
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed font-sans mb-4">
-                  旭川市内及び比布町において3室を運営。大雪山や旭山動物園など北海道観光の拠点として、多くのゲストに利用されています。
+                  旭川・東川エリアで6施設を運営。大雪山や旭山動物園など北海道観光の拠点として、多くのゲストに利用されています。
                 </p>
                 <div className="flex items-baseline gap-2 font-sans">
-                  <span className="text-3xl font-serif text-navy-800">3</span>
-                  <span className="text-gray-500 text-sm">室運営中</span>
+                  <span className="text-3xl font-serif text-navy-800">6</span>
+                  <span className="text-gray-500 text-sm">施設運営中</span>
                 </div>
               </div>
             </div>

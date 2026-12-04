@@ -11,6 +11,7 @@ const jpNavItems = [
   { href: "/jigyou-naiyo", label: "事業内容" },
   { href: "/shukuhaku-shisetsu", label: "宿泊施設一覧" },
   { href: "/unei-taisei", label: "運営体制" },
+  { href: "/unei-daikou", label: "オーナー様へ" },
   { href: "/otoiawase", label: "お問い合わせ" },
 ];
 
@@ -20,6 +21,7 @@ const enNavItems = [
   { href: "/en/business", label: "Business" },
   { href: "/en/properties", label: "Properties" },
   { href: "/en/operations", label: "Operations" },
+  { href: "/en/owners", label: "For Owners" },
   { href: "/en/contact", label: "Contact" },
 ];
 
@@ -29,6 +31,7 @@ const jpToEn: Record<string, string> = {
   "/jigyou-naiyo": "/en/business",
   "/shukuhaku-shisetsu": "/en/properties",
   "/unei-taisei": "/en/operations",
+  "/unei-daikou": "/en/owners",
   "/otoiawase": "/en/contact",
 };
 
@@ -38,6 +41,7 @@ const enToJp: Record<string, string> = {
   "/en/business": "/jigyou-naiyo",
   "/en/properties": "/shukuhaku-shisetsu",
   "/en/operations": "/unei-taisei",
+  "/en/owners": "/unei-daikou",
   "/en/contact": "/otoiawase",
 };
 
@@ -101,12 +105,12 @@ export default function Header() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-7">
+            <nav className="hidden xl:flex items-center gap-7">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative text-sm tracking-wide transition-colors duration-200 py-1 group ${
+                  className={`relative text-sm tracking-wide whitespace-nowrap transition-colors duration-200 py-1 group ${
                     pathname === item.href
                       ? "text-navy-800 font-medium"
                       : "text-gray-500 hover:text-navy-800"
@@ -123,7 +127,7 @@ export default function Header() {
             </nav>
 
             {/* Desktop right area */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               {/* Language Toggle */}
               <Link
                 href={langToggleHref}
@@ -147,7 +151,7 @@ export default function Header() {
 
             {/* Mobile Hamburger */}
             <button
-              className="lg:hidden flex flex-col justify-center items-center w-10 h-10"
+              className="xl:hidden flex flex-col justify-center items-center w-10 h-10"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
             >
@@ -173,12 +177,12 @@ export default function Header() {
 
       {/* Mobile Menu Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 xl:hidden">
           <div
             className="absolute inset-0 bg-black/20"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute top-16 left-0 right-0 bg-white border-t border-cream-200 shadow-lg">
+          <div className="absolute top-16 lg:top-20 left-0 right-0 bg-white border-t border-cream-200 shadow-lg">
             <nav className="max-w-7xl mx-auto px-5 py-4 flex flex-col">
               {navItems.map((item, i) => (
                 <Link

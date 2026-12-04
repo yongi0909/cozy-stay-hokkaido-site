@@ -2,11 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroSlider from "@/components/HeroSlider";
 import SectionTitle from "@/components/SectionTitle";
+import { AIRBNB_STATS, FACILITY_COUNTS } from "@/data/stats";
 
 const kpis = [
-  { value: "33", unit: " rooms", label: "Properties Operated", note: "Group Total", subnote: "(including 29 units in Hokkaido)" },
-  { value: "2,000", unit: "+", label: "Airbnb Reviews", note: "Cumulative total", subnote: "" },
-  { value: "4.97", unit: " / 5.00", label: "Average Airbnb Rating", note: "Overall guest score", subnote: "" },
+  { value: String(FACILITY_COUNTS.group), unit: " properties", label: "Properties Operated", note: "Group Total", subnote: `(including ${FACILITY_COUNTS.hokkaido} properties in Hokkaido)` },
+  { value: AIRBNB_STATS.reviews, unit: "+", label: "Airbnb Reviews", note: "Cumulative total", subnote: "" },
+  { value: AIRBNB_STATS.rating, unit: " / 5.00", label: "Average Airbnb Rating", note: "Overall guest score", subnote: "" },
 ];
 
 const sections = [
@@ -26,7 +27,7 @@ const sections = [
     href: "/en/properties",
     label: "PROPERTIES",
     title: "Properties",
-    desc: "All 33 properties in the Sapporo and Asahikawa areas.",
+    desc: "All 29 properties in the Sapporo and Asahikawa areas.",
   },
   {
     href: "/en/operations",
@@ -93,7 +94,7 @@ export default function EnHomePage() {
                   Under our philosophy of creating a place guests want to return to, we consistently operate and manage accommodation facilities across Hokkaido—handling everything from reservation management and guest support to housekeeping, all with our own dedicated staff.
                 </p>
                 <p>
-                  Since its establishment in 2025, COZY STAY HOKKAIDO has built a strong operational track record backed by more than 2,000 highly rated Airbnb reviews, and currently operates 29 units in the Sapporo and Asahikawa areas.
+                  Since its establishment in 2025, COZY STAY HOKKAIDO has built a strong operational track record backed by more than 2,100 highly rated Airbnb reviews, and currently operates 29 properties in the Sapporo and Asahikawa areas.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">

@@ -3,6 +3,7 @@ import SectionTitle from "@/components/SectionTitle";
 import PropertyCard from "@/components/PropertyCard";
 import PropertyCardWithSlider from "@/components/PropertyCardWithSlider";
 import { properties } from "@/data/properties";
+import { FACILITY_COUNTS } from "@/data/stats";
 
 const areaLabelEn: Record<string, string> = {
   "札幌・中島公園": "Sapporo / Nakajima Park",
@@ -26,7 +27,7 @@ export default function EnPropertiesPage() {
         title="Properties"
         description={
           <>
-            We are pleased to introduce the 26 accommodation units we operate in Hokkaido.<br />
+            We operate {FACILITY_COUNTS.hokkaido} accommodation properties in Hokkaido.<br />
             You can view details and booking information for each property from the pages below.
           </>
         }
@@ -40,9 +41,9 @@ export default function EnPropertiesPage() {
               style={{ fontFamily: "var(--font-serif)" }}
               className="text-white text-3xl font-semibold"
             >
-              {properties.length}
+              {FACILITY_COUNTS.hokkaido}
             </span>
-            <span className="text-white/60 text-sm ml-1.5 font-sans">rooms</span>
+            <span className="text-white/60 text-sm ml-1.5 font-sans">properties</span>
             <p className="text-gold-400 text-xs font-sans mt-0.5">Total Properties</p>
           </div>
           <div className="w-px h-10 bg-white/10 hidden sm:block" />
@@ -51,9 +52,9 @@ export default function EnPropertiesPage() {
               style={{ fontFamily: "var(--font-serif)" }}
               className="text-white text-3xl font-semibold"
             >
-              {sapporoProps.length}
+              {FACILITY_COUNTS.sapporo}
             </span>
-            <span className="text-white/60 text-sm ml-1.5 font-sans">rooms</span>
+            <span className="text-white/60 text-sm ml-1.5 font-sans">properties</span>
             <p className="text-gold-400 text-xs font-sans mt-0.5">Sapporo Area</p>
           </div>
           <div className="w-px h-10 bg-white/10 hidden sm:block" />
@@ -62,10 +63,10 @@ export default function EnPropertiesPage() {
               style={{ fontFamily: "var(--font-serif)" }}
               className="text-white text-3xl font-semibold"
             >
-              {asahikawaProps.length}
+              {FACILITY_COUNTS.asahikawaHigashikawa}
             </span>
-            <span className="text-white/60 text-sm ml-1.5 font-sans">rooms</span>
-            <p className="text-gold-400 text-xs font-sans mt-0.5">Asahikawa Area</p>
+            <span className="text-white/60 text-sm ml-1.5 font-sans">properties</span>
+            <p className="text-gold-400 text-xs font-sans mt-0.5">Asahikawa / Higashikawa Area</p>
           </div>
         </div>
       </div>
@@ -77,7 +78,7 @@ export default function EnPropertiesPage() {
             <SectionTitle
               label="SAPPORO"
               title="Sapporo Area"
-              description="We operate 23 accommodation units in the Sapporo area, offering convenient access to the city and comfortable stays for a wide range of guests."
+              description="We operate 23 accommodation properties in the Sapporo area, offering convenient access to the city and comfortable stays for a wide range of guests."
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -109,8 +110,8 @@ export default function EnPropertiesPage() {
           <div className="mb-12">
             <SectionTitle
               label="ASAHIKAWA"
-              title="Asahikawa Area"
-              description="We operate 3 accommodation properties in the Asahikawa area, providing comfortable stays with convenient access to nature and regional attractions."
+              title="Asahikawa / Higashikawa Area"
+              description="We operate 6 accommodation properties in the Asahikawa / Higashikawa area, providing comfortable stays with convenient access to nature and regional attractions."
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
