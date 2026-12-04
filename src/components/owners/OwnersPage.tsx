@@ -5,6 +5,7 @@ import {
   FIRST_ROUND_PER_AREA,
   KANRI_REGISTRATION,
   OWNER_AREAS,
+  OWNER_PHOTOS,
   OWNER_PRICING,
   OWNER_SLOTS,
   OWNER_STATS,
@@ -27,7 +28,6 @@ const copy = {
     heroBadge: `第1期募集：各エリア${FIRST_ROUND_PER_AREA}施設`,
     heroCta: "無料で相談する",
     heroSub: "料金の目安を見る",
-    heroAlt: "札幌の街並み",
 
     statsLabel: "TRACK RECORD",
     statsTitle: "運営実績",
@@ -148,7 +148,6 @@ const copy = {
     heroBadge: `First intake: ${FIRST_ROUND_PER_AREA} properties per area`,
     heroCta: "Request a free consultation",
     heroSub: "See pricing",
-    heroAlt: "Sapporo cityscape",
 
     statsLabel: "TRACK RECORD",
     statsTitle: "Track Record",
@@ -230,7 +229,7 @@ const copy = {
       },
       {
         q: "Do you handle both minpaku and hotel-licensed properties?",
-        a: "Yes. We can discuss properties under either the Private Lodging Business Act (minpaku) or the Hotel Business Act.",
+        a: "Yes. We can discuss properties under either the Private Lodging Business Act (minpaku) or the Inns and Hotels Act.",
       },
       {
         q: "Can I ask for cleaning only?",
@@ -261,22 +260,6 @@ const copy = {
   },
 };
 
-const reasonIcons = [
-  // globe
-  <svg key="globe" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-  </svg>,
-  // map pin
-  <svg key="pin" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-  </svg>,
-  // chat
-  <svg key="chat" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-  </svg>,
-];
-
 const serif = { fontFamily: "var(--font-serif)" };
 
 export default function OwnersPage({ lang }: { lang: InquiryLang }) {
@@ -284,19 +267,20 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
 
   return (
     <>
-      {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden">
-        <Image
-          src="/images/business/main-visual2.jpg"
-          alt={t.heroAlt}
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-navy-900/70" />
-        <div className="relative px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-24">
-          <div className="max-w-7xl w-full mx-auto">
+      {/* ── Hero（写真枠 1/5：OWNER_PHOTOS.hero） ── */}
+      <div className="bg-navy-900 lg:grid lg:grid-cols-2">
+        <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[540px] lg:order-2">
+          <Image
+            src={OWNER_PHOTOS.hero.src}
+            alt={OWNER_PHOTOS.hero.alt[lang]}
+            fill
+            className="object-cover object-center"
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
+        <div className="lg:order-1 flex items-center px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
+          <div className="w-full lg:max-w-[600px] lg:ml-auto">
             <p className="text-gold-400 text-xs tracking-[0.35em] uppercase font-sans mb-3">
               {t.heroLabel}
             </p>
@@ -305,7 +289,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
             </h1>
             <p
               style={serif}
-              className="mt-5 text-white text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide leading-snug sm:leading-snug lg:leading-snug max-w-4xl"
+              className="mt-5 text-white text-2xl sm:text-3xl xl:text-[2.125rem] font-semibold tracking-wide leading-snug sm:leading-snug xl:leading-snug"
             >
               {t.heroCatch[0]}
               <br className="hidden sm:block" />
@@ -337,7 +321,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </div>
 
       {/* ── Track record ── */}
-      <section className="bg-navy-800 py-14">
+      <section className="bg-navy-800 py-14 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <p className="text-gold-400 text-xs tracking-[0.4em] uppercase font-sans text-center mb-3">
             {t.statsLabel}
@@ -376,12 +360,26 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           <SectionTitle label={t.reasonsLabel} title={t.reasonsTitle} />
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
             {t.reasons.map((reason, i) => (
-              <div key={reason.title} className="bg-white border border-cream-200 p-6">
-                <div className="text-gold-500 mb-4">{reasonIcons[i]}</div>
-                <h3 style={serif} className="text-navy-800 text-base font-semibold mb-3 leading-snug">
-                  {reason.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed font-sans">{reason.body}</p>
+              <div key={reason.title} className="bg-white border border-cream-200 overflow-hidden">
+                {/* 写真枠 2〜4/5：OWNER_PHOTOS.reasons */}
+                <div className="relative aspect-[3/2]">
+                  <Image
+                    src={OWNER_PHOTOS.reasons[i].src}
+                    alt={OWNER_PHOTOS.reasons[i].alt[lang]}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <div className="p-6">
+                  <p style={serif} className="text-gold-500 text-xs font-semibold tracking-widest mb-2">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 style={serif} className="text-navy-800 text-base font-semibold mb-3 leading-snug">
+                    {reason.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-relaxed font-sans">{reason.body}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -400,8 +398,9 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
               >
                 <dt className="sm:w-64 flex-shrink-0 text-sm text-navy-800 font-medium font-sans">
                   {row.item}
+                  {row.note && lang === "en" && " "}
                   {row.note && (
-                    <span className="ml-2 text-xs text-gray-400 font-normal">
+                    <span className={`text-xs text-gray-400 font-normal ${lang === "en" ? "ml-1" : "ml-2"}`}>
                       {lang === "ja" ? `（${row.note}）` : `(${row.note})`}
                     </span>
                   )}
@@ -460,7 +459,17 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.flowLabel} title={t.flowTitle} />
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          {/* 写真枠 5/5：OWNER_PHOTOS.flow */}
+          <div className="relative mt-10 aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
+            <Image
+              src={OWNER_PHOTOS.flow.src}
+              alt={OWNER_PHOTOS.flow.alt[lang]}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1100px) 100vw, 1024px"
+            />
+          </div>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {t.flows.map((flow) => (
               <div key={flow.title} className="border border-cream-200 p-6 sm:p-8">
                 <h3 style={serif} className="text-navy-800 text-lg font-semibold mb-6">
@@ -474,7 +483,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                         <span style={serif} className="text-gold-400 text-xs font-semibold">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                      </span>
+                      </span>{" "}
                       <span className="text-navy-800 text-sm font-medium font-sans">{step}</span>
                     </li>
                   ))}
@@ -500,7 +509,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 <dt className="flex items-start gap-3">
                   <span style={serif} className="flex-shrink-0 text-gold-500 text-base font-semibold leading-relaxed">
                     Q
-                  </span>
+                  </span>{" "}
                   <span style={serif} className="text-navy-800 text-base font-semibold leading-relaxed">
                     {faq.q}
                   </span>
@@ -508,7 +517,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 <dd className="flex items-start gap-3 mt-3">
                   <span style={serif} className="flex-shrink-0 text-navy-500 text-base font-semibold leading-relaxed">
                     A
-                  </span>
+                  </span>{" "}
                   <span className="text-gray-600 text-sm leading-relaxed font-sans pt-0.5">{faq.a}</span>
                 </dd>
               </div>
@@ -540,7 +549,12 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 </dt>
                 <dd className="text-sm text-navy-800 font-medium font-sans leading-relaxed">
                   {row.desc}
-                  {row.sub && <span className="block text-xs text-gray-500 font-normal mt-1">{row.sub}</span>}
+                  {row.sub && (
+                    <>
+                      <br />
+                      <span className="inline-block text-xs text-gray-500 font-normal mt-1">{row.sub}</span>
+                    </>
+                  )}
                 </dd>
               </div>
             ))}

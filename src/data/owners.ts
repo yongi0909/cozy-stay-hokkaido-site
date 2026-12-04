@@ -32,6 +32,30 @@ export const OWNER_STATS = {
   asOf: { ja: "2026年12月", en: "December 2026" },
 };
 
+/**
+ * オーナー様向けページの写真（5枠）。
+ *
+ * 差し替え方：public/images/owners/ にある同じ名前のファイルを、新しい写真で上書きするだけ。
+ * 　　hero.jpg     … 冒頭
+ * 　　reason-1.jpg … 選ばれる理由 1（旅行者の感覚）
+ * 　　reason-2.jpg … 選ばれる理由 2（現地チーム）
+ * 　　reason-3.jpg … 選ばれる理由 3（英語対応）
+ * 　　flow.jpg     … ご契約までの流れ
+ * ファイル名や形式（.png など）を変えたい場合だけ、下の src を書き換える。
+ * 横長の写真（3:2 前後）を想定。枠に合わせて自動で切り抜かれる。
+ */
+const photoAlt = { ja: "当社が運営する宿泊施設の室内", en: "Interior of a property we operate" };
+
+export const OWNER_PHOTOS = {
+  hero: { src: "/images/owners/hero.jpg", alt: photoAlt },
+  reasons: [
+    { src: "/images/owners/reason-1.jpg", alt: photoAlt },
+    { src: "/images/owners/reason-2.jpg", alt: photoAlt },
+    { src: "/images/owners/reason-3.jpg", alt: photoAlt },
+  ],
+  flow: { src: "/images/owners/flow.jpg", alt: photoAlt },
+};
+
 /** 料金の目安（すべて税別）。 */
 export const OWNER_PRICING = {
   managementRatePercent: 20,

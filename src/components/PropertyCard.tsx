@@ -4,14 +4,19 @@ interface PropertyCardProps {
   property: Property;
   buttonLabel?: string;
   areaLabelOverride?: string;
+  placeholderLabel?: string;
 }
 
-export default function PropertyCard({ property, buttonLabel = "予約・詳細を見る", areaLabelOverride }: PropertyCardProps) {
+export default function PropertyCard({ property, buttonLabel = "予約・詳細を見る", areaLabelOverride, placeholderLabel = "写真準備中" }: PropertyCardProps) {
   return (
     <div className="bg-white border border-cream-200 hover:border-navy-300 hover:shadow-md transition-all duration-200 group">
-      {/* Photo placeholder */}
-      <div className="h-44 bg-gradient-to-br from-navy-800 to-navy-900 flex items-end p-3">
-        <span className="text-white/30 text-xs font-sans">[Photo Placeholder]</span>
+      {/* 写真枠（写真つきカードと同じ高さ）。public/images/rooms/<id>/ に画像を置くと写真に切り替わる */}
+      <div className="h-52 bg-cream-100 border-b border-cream-200 flex flex-col items-center justify-center gap-2 text-navy-500/60">
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span className="text-xs font-sans tracking-wider">{placeholderLabel}</span>
       </div>
 
       {/* Content */}

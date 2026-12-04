@@ -4,6 +4,7 @@ import PropertyCard from "@/components/PropertyCard";
 import PropertyCardWithSlider from "@/components/PropertyCardWithSlider";
 import { properties } from "@/data/properties";
 import { FACILITY_COUNTS } from "@/data/stats";
+import { withPhotos } from "@/lib/propertyPhotos";
 
 const areaLabelEn: Record<string, string> = {
   "札幌・中島公園": "Sapporo / Nakajima Park",
@@ -12,13 +13,15 @@ const areaLabelEn: Record<string, string> = {
   "札幌・東エリア": "Sapporo / East",
   "札幌・円山":     "Sapporo / Maruyama",
   "旭川":           "Asahikawa",
+  "東川":           "Higashikawa",
 };
 
 const EN_BTN = "View Details / Book";
 
 export default function EnPropertiesPage() {
-  const sapporoProps = properties.filter((p) => p.area === "sapporo");
-  const asahikawaProps = properties.filter((p) => p.area === "asahikawa");
+  const all = withPhotos(properties);
+  const sapporoProps = all.filter((p) => p.area === "sapporo");
+  const asahikawaProps = all.filter((p) => p.area === "asahikawa");
 
   return (
     <>
@@ -97,6 +100,7 @@ export default function EnPropertiesPage() {
                   property={property}
                   buttonLabel={EN_BTN}
                   areaLabelOverride={areaLabelEn[property.areaLabel]}
+                  placeholderLabel="Photos coming soon"
                 />
               )
             )}
@@ -130,6 +134,7 @@ export default function EnPropertiesPage() {
                   property={property}
                   buttonLabel={EN_BTN}
                   areaLabelOverride={areaLabelEn[property.areaLabel]}
+                  placeholderLabel="Photos coming soon"
                 />
               )
             )}

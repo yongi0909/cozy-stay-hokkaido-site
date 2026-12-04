@@ -4,10 +4,12 @@ import PropertyCard from "@/components/PropertyCard";
 import PropertyCardWithSlider from "@/components/PropertyCardWithSlider";
 import { properties } from "@/data/properties";
 import { FACILITY_COUNTS } from "@/data/stats";
+import { withPhotos } from "@/lib/propertyPhotos";
 
 export default function ShukuhakuShisetsuPage() {
-  const sapporoProps = properties.filter((p) => p.area === "sapporo");
-  const asahikawaProps = properties.filter((p) => p.area === "asahikawa");
+  const all = withPhotos(properties);
+  const sapporoProps = all.filter((p) => p.area === "sapporo");
+  const asahikawaProps = all.filter((p) => p.area === "asahikawa");
 
   return (
     <>

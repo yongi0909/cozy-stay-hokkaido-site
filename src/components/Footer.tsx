@@ -128,7 +128,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
-          <p>© {new Date().getFullYear()} {isEnglish ? "COZY STAY HOKKAIDO Co., Ltd." : "COZY STAY北海道株式会社"}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {isEnglish ? "COZY STAY HOKKAIDO Co., Ltd." : "COZY STAY北海道株式会社."} All rights reserved.</p>
           <p>Sapporo / Asahikawa, Hokkaido, Japan</p>
         </div>
       </div>

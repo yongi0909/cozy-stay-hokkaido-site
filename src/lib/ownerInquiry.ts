@@ -16,7 +16,7 @@ export const AREA_LABEL: Record<OwnerArea, { ja: string; en: string }> = {
 
 export const LICENSE_LABEL = {
   minpaku: { ja: "民泊新法（住宅宿泊事業）", en: "Private Lodging Business Act (minpaku)" },
-  ryokan: { ja: "旅館業", en: "Hotel Business Act (ryokan license)" },
+  ryokan: { ja: "旅館業", en: "Inns and Hotels Act (ryokan license)" },
   none: { ja: "未取得", en: "Not yet licensed" },
 } as const;
 

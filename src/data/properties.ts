@@ -5,7 +5,10 @@ export interface Property {
   areaLabel: string;
   description: string;
   bookingUrl: string;
-  /** Optional: real photos for slider. If absent, shows placeholder. */
+  /**
+   * カードに出す写真。省略した施設は public/images/rooms/<id>/ に置いた画像を自動で使い、
+   * そこにも画像がなければ「写真準備中」の枠を表示する（src/lib/propertyPhotos.ts）。
+   */
   photos?: string[];
   /** Optional: override booking URL shown on the detail card */
   detailUrl?: string;
@@ -397,7 +400,7 @@ export const properties: Property[] = [
     name: "Cozy Stay Pippu",
     area: "asahikawa",
     areaLabel: "旭川",
-    description: "大雪山系を望む比布町の静かな環境で、北海道の自然を満喫できます。",
+    description: "大雪山系を望む静かな環境で、北海道の自然を満喫できます。",
     bookingUrl: "https://booking.cozystayhokkaido.jp/properties/cozy-stay-pippu",
     photos: [
       "/images/rooms/pippu/CSP-01.jpg",
@@ -406,5 +409,30 @@ export const properties: Property[] = [
       "/images/rooms/pippu/CSP-04.jpg",
       "/images/rooms/pippu/CSP-05.jpg",
     ],
+  },
+  // 写真は準備中。public/images/rooms/<id>/ に画像を置けば自動で表示される（コードの変更は不要）
+  {
+    id: "asahiyamazoo",
+    name: "Cozy Stay Asahiyama Zoo",
+    area: "asahikawa",
+    areaLabel: "旭川",
+    description: "旭山動物園まで15分。本格的な和室を備えた、95㎡の一戸建てです。",
+    bookingUrl: "https://airbnb.jp/h/csasahiyamazoo",
+  },
+  {
+    id: "wakka",
+    name: "Higashikawa Wakka",
+    area: "asahikawa",
+    areaLabel: "東川",
+    description: "2026年新築、4LDK・約100㎡の一戸建て。道の駅まで徒歩8分、空港まで10分です。",
+    bookingUrl: "https://airbnb.jp/h/csh-wakka",
+  },
+  {
+    id: "nupuri",
+    name: "Higashikawa Nupuri",
+    area: "asahikawa",
+    areaLabel: "東川",
+    description: "2026年新築、4LDK・約100㎡の一戸建て。道の駅まで徒歩8分、空港まで10分です。",
+    bookingUrl: "https://airbnb.jp/h/csh-nupuri",
   },
 ];
