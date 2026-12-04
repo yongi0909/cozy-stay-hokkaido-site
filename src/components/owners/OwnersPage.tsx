@@ -33,6 +33,7 @@ const copy = {
     heroBadge: `第1期募集：各エリア${FIRST_ROUND_PER_AREA}施設`,
     heroCta: "無料で相談する",
     heroSub: "料金の目安を見る",
+    heroStats: [`Airbnb 平均評価 ${rating}`, `レビュー ${reviews}件超`, `全${facilities}施設がゲストチョイス`],
 
     statsLabel: "TRACK RECORD",
     statsTitle: "運営実績",
@@ -56,7 +57,7 @@ const copy = {
     showcaseFavorite: "Airbnb ゲストチョイス",
     showcaseAward: "Booking.com Traveller Review Awards 3年連続受賞",
     showcaseLink: "Airbnbで見る",
-    showcasePhotoAlt: (name: string) => `${name} のリビング`,
+    showcasePhotoAlt: (name: string, what: string) => `${name} の${what}`,
     showcaseNote: `評価・レビュー件数は${OWNER_SHOWCASE_AS_OF.ja}時点`,
 
     leadsLink: "運営体制を見る",
@@ -187,6 +188,7 @@ const copy = {
     heroBadge: `First intake: ${FIRST_ROUND_PER_AREA} properties per area`,
     heroCta: "Request a free consultation",
     heroSub: "See pricing",
+    heroStats: [`Airbnb average rating ${rating}`, `${reviews}+ reviews`, `All ${facilities} properties are Guest Favorites`],
 
     statsLabel: "TRACK RECORD",
     statsTitle: "Track Record",
@@ -210,7 +212,7 @@ const copy = {
     showcaseFavorite: "Airbnb Guest Favorite",
     showcaseAward: "Booking.com Traveller Review Awards winner, 3 years running",
     showcaseLink: "View on Airbnb",
-    showcasePhotoAlt: (name: string) => `Living room at ${name}`,
+    showcasePhotoAlt: (name: string, what: string) => `${name}: ${what.toLowerCase()}`,
     showcaseNote: `Ratings and review counts as of ${OWNER_SHOWCASE_AS_OF.en}.`,
 
     leadsLink: "See our operations team",
@@ -340,39 +342,29 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
 
   return (
     <>
-      {/* ── Hero（写真枠 1/5：OWNER_PHOTOS.hero） ── */}
-      <div className="bg-navy-900 lg:grid lg:grid-cols-2">
-        <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[540px] lg:order-2">
-          <Image
-            src={OWNER_PHOTOS.hero.src}
-            alt={OWNER_PHOTOS.hero.alt[lang]}
-            fill
-            className="object-cover object-center"
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-        <div className="lg:order-1 flex items-center px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
-          <div className="w-full lg:max-w-[600px] lg:ml-auto">
-            <p className="text-gold-400 text-xs tracking-[0.35em] uppercase font-sans mb-3">
-              {t.heroLabel}
-            </p>
-            <h1 className="text-white/90 text-sm sm:text-base font-medium font-sans tracking-wide leading-relaxed">
-              {t.heroService}
-            </h1>
-            <p
-              style={serif}
-              className="mt-5 text-white text-2xl sm:text-3xl xl:text-[2.125rem] font-semibold tracking-wide leading-snug sm:leading-snug xl:leading-snug"
-            >
-              {t.heroCatch[0]}
-              <br className="hidden sm:block" />
-              {t.heroCatch[1]}
-            </p>
-            <div className="mt-6 w-12 h-px bg-gold-400" />
-            <p className="mt-6 inline-block border border-gold-400 text-gold-300 text-sm font-medium font-sans tracking-wider px-4 py-2">
+      {/* ── Hero：上に文章とボタン、下に写真5枚（OWNER_PHOTOS.hero。1枚目が大きい写真） ── */}
+      <div className="bg-navy-900">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-12 sm:pt-16 lg:pt-20 pb-9 lg:pb-12">
+          <p className="text-gold-400 text-xs tracking-[0.35em] uppercase font-sans mb-3">
+            {t.heroLabel}
+          </p>
+          <h1 className="text-white/90 text-sm sm:text-base font-medium font-sans tracking-wide leading-relaxed">
+            {t.heroService}
+          </h1>
+          <p
+            style={serif}
+            className="mt-5 text-white text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide leading-snug sm:leading-snug lg:leading-snug text-balance"
+          >
+            {/* 1文ごとに改行し、折り返すときは行の長さをそろえる（1文字だけ次の行に落ちるのを防ぐ） */}
+            <span className="sm:block sm:text-balance">{t.heroCatch[0]}</span>
+            <span className="sm:block sm:text-balance">{t.heroCatch[1]}</span>
+          </p>
+          <div className="mt-6 w-12 h-px bg-gold-400" />
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-5">
+            <p className="inline-block border border-gold-400 text-gold-300 text-sm font-medium font-sans tracking-wider px-4 py-2">
               {t.heroBadge}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-4">
               <a
                 href="#inquiry"
                 className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold-500 text-white text-sm font-medium tracking-wider hover:bg-gold-600 transition-colors duration-200"
@@ -388,6 +380,53 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
               >
                 {t.heroSub}
               </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-12 lg:pb-16">
+          <div className="relative">
+            {/*
+              スマホ：横にスワイプ（自動では切り替えない）。次の写真が少しのぞく幅にして、続きがあると分かるようにしている。
+              PC（md 以上）：左半分に大きい1枚、右半分に 2×2 の4枚。どの枠もほぼ 3:2 なので、3:2 の写真はほとんど切り抜かれない。
+            */}
+            <div className="flex gap-1.5 overflow-x-auto overflow-y-hidden snap-x snap-mandatory rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:grid-rows-2 md:aspect-[3/1] md:overflow-hidden lg:gap-2">
+              {OWNER_PHOTOS.hero.map((photo, i) => (
+                <div
+                  key={photo.src}
+                  className={`relative flex-none w-[90%] aspect-[3/2] snap-start md:w-auto md:aspect-auto ${
+                    i === 0 ? "md:col-span-2 md:row-span-2" : ""
+                  }`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt[lang]}
+                    fill
+                    className="object-cover object-center"
+                    priority={i === 0}
+                    sizes={
+                      i === 0
+                        ? "(max-width: 767px) 90vw, (max-width: 1280px) 50vw, 640px"
+                        : "(max-width: 767px) 90vw, (max-width: 1280px) 25vw, 320px"
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+            {/* 実績の帯（数字は src/data/stats.ts）。写真の左下に固定し、スワイプの邪魔をしない */}
+            <div className="pointer-events-none absolute left-3 bottom-3 md:left-4 md:bottom-4 max-w-[calc(100%-1.5rem)] bg-navy-900/80 backdrop-blur-sm text-white rounded-md px-2.5 py-1.5 md:px-4 md:py-2.5">
+              <ul className="flex flex-col xl:flex-row xl:items-center text-[11px] md:text-xs font-medium font-sans tracking-wide leading-snug md:leading-relaxed">
+                {t.heroStats.map((item, i) => (
+                  <li key={item} className="xl:flex xl:items-center">
+                    {i > 0 && (
+                      <span aria-hidden="true" className="hidden xl:inline mx-2.5 text-white/50">
+                        {lang === "ja" ? "／" : "/"}
+                      </span>
+                    )}
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -437,7 +476,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 <div className="relative aspect-[3/2]">
                   <Image
                     src={item.photo}
-                    alt={t.showcasePhotoAlt(item.name)}
+                    alt={t.showcasePhotoAlt(item.name, item.photoAlt[lang])}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 33vw"

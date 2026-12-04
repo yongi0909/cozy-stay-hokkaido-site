@@ -33,21 +33,30 @@ export const OWNER_STATS = {
 };
 
 /**
- * オーナー様向けページの写真（冒頭・選ばれる理由・流れの5枠）。
+ * オーナー様向けページの写真。
  *
  * 差し替え方：public/images/owners/ にある同じ名前のファイルを、新しい写真で上書きするだけ。
- * 　　hero.jpg     … 冒頭
- * 　　reason-1.jpg … 選ばれる理由 1（旅行者の感覚）
- * 　　reason-2.jpg … 選ばれる理由 2（現地チーム）
- * 　　reason-3.jpg … 選ばれる理由 3（英語対応）
- * 　　flow.jpg     … ご契約までの流れ
+ * 　　hero-1.jpg     … 冒頭の大きい1枚（PCは左半分、スマホは最初の1枚）
+ * 　　hero-2〜5.jpg  … 冒頭の小さい4枚（PCは右半分に2×2、スマホは横スワイプ）
+ * 　　reason-1.jpg   … 選ばれる理由 1（旅行者の感覚）
+ * 　　reason-2.jpg   … 選ばれる理由 2（現地チーム）
+ * 　　reason-3.jpg   … 選ばれる理由 3（英語対応）
+ * 　　flow.jpg       … ご契約までの流れ
  * ファイル名や形式（.png など）を変えたい場合だけ、下の src を書き換える。
- * 横長の写真（3:2 前後）を想定。枠に合わせて自動で切り抜かれる。
+ * 横長の写真（3:2）を想定。比率が違う写真は、中央を基準に自動で切り抜かれる。
+ * 元の写真が大きいときは、横1,600px程度に縮小してから置く（冒頭の小さい4枚は1,280pxで足りる）。
  */
 const photoAlt = { ja: "当社が運営する宿泊施設の室内", en: "Interior of a property we operate" };
 
 export const OWNER_PHOTOS = {
-  hero: { src: "/images/owners/hero.jpg", alt: photoAlt },
+  /** 冒頭の5枚。1枚目が大きく表示される。 */
+  hero: [
+    { src: "/images/owners/hero-1.jpg", alt: photoAlt },
+    { src: "/images/owners/hero-2.jpg", alt: photoAlt },
+    { src: "/images/owners/hero-3.jpg", alt: photoAlt },
+    { src: "/images/owners/hero-4.jpg", alt: photoAlt },
+    { src: "/images/owners/hero-5.jpg", alt: photoAlt },
+  ],
   reasons: [
     { src: "/images/owners/reason-1.jpg", alt: photoAlt },
     { src: "/images/owners/reason-2.jpg", alt: photoAlt },
@@ -65,6 +74,8 @@ export const OWNER_SHOWCASE: {
   area: OwnerArea;
   name: string;
   photo: string;
+  /** 写真に写っているもの（alt 文に使う）。冒頭の写真と同じ写真にならないようにすること。 */
+  photoAlt: { ja: string; en: string };
   sizeSqm: number;
   capacity: number;
   rating: string;
@@ -78,6 +89,7 @@ export const OWNER_SHOWCASE: {
     area: "sapporo",
     name: "Cozy Stay Sapporo Central Nakajima 1706",
     photo: "/images/owners/showcase-sapporo.jpg",
+    photoAlt: { ja: "リビング", en: "Living room" },
     sizeSqm: 35,
     capacity: 4,
     rating: "5.0",
@@ -90,6 +102,7 @@ export const OWNER_SHOWCASE: {
     area: "asahikawa",
     name: "Cozy Stay Pippu",
     photo: "/images/owners/showcase-asahikawa.jpg",
+    photoAlt: { ja: "寝室", en: "Bedroom" },
     sizeSqm: 111,
     capacity: 8,
     rating: "4.99",
@@ -102,6 +115,7 @@ export const OWNER_SHOWCASE: {
     area: "miyako",
     name: "The Villa Miyako",
     photo: "/images/owners/showcase-miyako.jpg",
+    photoAlt: { ja: "外観", en: "Exterior" },
     sizeSqm: 100,
     capacity: 8,
     rating: "4.98",
