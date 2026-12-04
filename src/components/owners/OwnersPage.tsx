@@ -96,6 +96,10 @@ const copy = {
         body: "札幌・旭川・宮古島のそれぞれに拠点と管理チームがあります。予約対応から清掃まで自社で行い、現地できめ細かくサポートします。",
       },
       {
+        title: "時差を生かして、24時間ゲスト対応",
+        body: "ゲスト対応の拠点を、北海道とアメリカ（カリフォルニア）に置いています。日本の深夜はアメリカの日中にあたるため、夜中の問い合わせやトラブルにも、起きているスタッフがその場で対応します。",
+      },
+      {
         title: "外国人オーナー様には英語で対応",
         body: "外国人オーナー様とのやり取りは、メール・チャットで英語対応いたします。",
       },
@@ -249,6 +253,10 @@ const copy = {
       {
         title: "A local team in every area",
         body: "Sapporo, Asahikawa and Miyakojima each have their own base and management team. We handle everything in-house, from guest messaging to cleaning, with close support on the ground.",
+      },
+      {
+        title: "Guest support around the clock, across two time zones",
+        body: "Our guest support runs from two bases, Hokkaido and California. The middle of the night in Japan is daytime in California, so late-night messages and problems are handled on the spot by staff who are awake.",
       },
       {
         title: "English support for overseas owners",
@@ -413,13 +421,18 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 </div>
               ))}
             </div>
-            {/* 実績の帯（数字は src/data/stats.ts）。写真の左下に固定し、スワイプの邪魔をしない */}
-            <div className="pointer-events-none absolute left-3 bottom-3 md:left-4 md:bottom-4 max-w-[calc(100%-1.5rem)] bg-navy-900/80 backdrop-blur-sm text-white rounded-md px-2.5 py-1.5 md:px-4 md:py-2.5">
-              <ul className="flex flex-col xl:flex-row xl:items-center text-[11px] md:text-xs font-medium font-sans tracking-wide leading-snug md:leading-relaxed">
+            {/*
+              実績の帯（数字は src/data/stats.ts）。
+              1280px以上：1行で収まるので、写真の左下に重ねる（半透明の背景つき）。
+              それより狭い幅：写真には重ねず、写真のすぐ下に出す。640px以上は横並び、スマホは縦に3行。
+            */}
+            <div className="mt-4 text-white xl:mt-0 xl:pointer-events-none xl:absolute xl:left-4 xl:bottom-4 xl:bg-navy-900/80 xl:backdrop-blur-sm xl:rounded-md xl:px-4 xl:py-2.5">
+              <ul className="flex flex-col gap-y-1 sm:flex-row sm:items-center text-[13px] sm:text-xs font-medium font-sans tracking-wide leading-relaxed">
                 {t.heroStats.map((item, i) => (
-                  <li key={item} className="xl:flex xl:items-center">
+                  <li key={item} className="flex items-center">
+                    <span aria-hidden="true" className="sm:hidden mr-2 w-1 h-1 rounded-full bg-gold-400 flex-shrink-0" />
                     {i > 0 && (
-                      <span aria-hidden="true" className="hidden xl:inline mx-2.5 text-white/50">
+                      <span aria-hidden="true" className="hidden sm:inline mx-2.5 text-white/50">
                         {lang === "ja" ? "／" : "/"}
                       </span>
                     )}
@@ -538,17 +551,18 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.reasonsLabel} title={t.reasonsTitle} />
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* 4項目：PCは2列×2段、スマホは縦1列 */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {t.reasons.map((reason, i) => (
               <div key={reason.title} className="bg-white border border-cream-200 overflow-hidden">
-                {/* 写真枠 2〜4/5：OWNER_PHOTOS.reasons */}
-                <div className="relative aspect-[3/2]">
+                {/* 写真：OWNER_PHOTOS.reasons（項目と同じ順番） */}
+                <div className="relative aspect-[3/2] md:aspect-[16/9]">
                   <Image
                     src={OWNER_PHOTOS.reasons[i].src}
                     alt={OWNER_PHOTOS.reasons[i].alt[lang]}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 500px"
                   />
                 </div>
                 <div className="p-6">
@@ -709,7 +723,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.flowLabel} title={t.flowTitle} />
-          {/* 写真枠 5/5：OWNER_PHOTOS.flow */}
+          {/* 写真：OWNER_PHOTOS.flow */}
           <div className="relative mt-10 aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
             <Image
               src={OWNER_PHOTOS.flow.src}

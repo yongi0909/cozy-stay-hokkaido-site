@@ -40,7 +40,8 @@ export const OWNER_STATS = {
  * 　　hero-2〜5.jpg  … 冒頭の小さい4枚（PCは右半分に2×2、スマホは横スワイプ）
  * 　　reason-1.jpg   … 選ばれる理由 1（旅行者の感覚）
  * 　　reason-2.jpg   … 選ばれる理由 2（現地チーム）
- * 　　reason-3.jpg   … 選ばれる理由 3（英語対応）
+ * 　　reason-3.jpg   … 選ばれる理由 3（24時間ゲスト対応）
+ * 　　reason-4.jpg   … 選ばれる理由 4（英語対応）
  * 　　flow.jpg       … ご契約までの流れ
  * ファイル名や形式（.png など）を変えたい場合だけ、下の src を書き換える。
  * 横長の写真（3:2）を想定。比率が違う写真は、中央を基準に自動で切り抜かれる。
@@ -57,10 +58,12 @@ export const OWNER_PHOTOS = {
     { src: "/images/owners/hero-4.jpg", alt: photoAlt },
     { src: "/images/owners/hero-5.jpg", alt: photoAlt },
   ],
+  /** 選ばれる理由の4枚。ページ側の項目（OwnersPage.tsx の reasons）と同じ順番・同じ数にすること。 */
   reasons: [
     { src: "/images/owners/reason-1.jpg", alt: photoAlt },
     { src: "/images/owners/reason-2.jpg", alt: photoAlt },
     { src: "/images/owners/reason-3.jpg", alt: photoAlt },
+    { src: "/images/owners/reason-4.jpg", alt: photoAlt },
   ],
   flow: { src: "/images/owners/flow.jpg", alt: photoAlt },
 };
