@@ -1,12 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import OwnerInquiryForm from "@/components/owners/OwnerInquiryForm";
 import {
   FIRST_ROUND_PER_AREA,
   KANRI_REGISTRATION,
+  OWNER_AREA_LEADS,
   OWNER_AREAS,
+  OWNER_CEO_PHOTO,
   OWNER_PHOTOS,
   OWNER_PRICING,
+  OWNER_SHOWCASE,
+  OWNER_SHOWCASE_AS_OF,
   OWNER_SLOTS,
   OWNER_STATS,
 } from "@/data/owners";
@@ -44,16 +49,50 @@ const copy = {
     statsGuest: `運営する全${facilities}施設が、Airbnbの「ゲストチョイス」に選ばれています。`,
     statsAsOf: `${asOf.ja}時点`,
 
+    showcaseLabel: "OUR PROPERTIES",
+    showcaseTitle: "運営している宿の一例",
+    showcaseSize: (sqm: number, capacity: number) => `${sqm}㎡・定員${capacity}名`,
+    showcaseRating: (rating: string, reviews: number) => `評価 ${rating}・レビュー${reviews}件`,
+    showcaseFavorite: "Airbnb ゲストチョイス",
+    showcaseAward: "Booking.com Traveller Review Awards 3年連続受賞",
+    showcaseLink: "Airbnbで見る",
+    showcasePhotoAlt: (name: string) => `${name} のリビング`,
+    showcaseNote: `評価・レビュー件数は${OWNER_SHOWCASE_AS_OF.ja}時点`,
+
+    leadsLink: "運営体制を見る",
+    leadsHref: "/unei-taisei",
+
+    ceoLabel: "代表紹介",
+    ceoTitle: ["旅する家族が、", "あなたの宿をお預かりします。"],
+    ceoBody: [
+      "はじめまして、代表の西原です。",
+      "上智大学経済学部を卒業後、三井物産に入社。働くうちに「もっと世界を見たい」という思いが大きくなり、2019年に独立しました。",
+      "それからは家族と一緒に、国内外を転々としながら暮らしてきました。シンガポール、スリランカ、クアラルンプール、チェンマイ、バリ、ロンボク、ハワイ、カリフォルニア、そして宮古島と北海道。子ども連れで暮らすように旅をするなかで、宿のありがたさも、困るところも、身にしみて知りました。",
+      "清潔さ、わかりやすい案内、困ったときの返事の速さ。旅人として「こうだったらうれしい」と感じたことを、ひとつずつ自分たちの宿に生かしています。",
+      `2022年に始めた宿は、いま${facilities}施設になり、すべてがAirbnbのゲストチョイスに選ばれています。`,
+      "運営を支えているのは、各エリアの現地チームです。札幌・旭川・宮古島のそれぞれに拠点と管理体制があり、清掃からゲスト対応、急なトラブルまで、現地のスタッフがきめ細かく対応しています。",
+      "オーナー様の物件も、自分たちの宿と同じ基準で、同じチームが運営します。",
+    ],
+    ceoCareerTitle: "略歴",
+    ceoCareer: [
+      "1986年 東京都生まれ",
+      "上智大学経済学部 卒業、三井物産株式会社 入社",
+      "2019年 独立、スリランカで観光チャーター事業を創業",
+      "2022年 宿泊事業を開始（宮古島・北海道）",
+      "2025年 COZY STAY北海道株式会社 設立",
+    ],
+    ceoSignature: "COZY STAY北海道株式会社 代表取締役　西原 龍起",
+
     reasonsLabel: "WHY US",
     reasonsTitle: "選ばれる理由",
     reasons: [
       {
         title: "旅行者の感覚を、運営に",
-        body: "代表は海外在住で、海外経験が長い旅行者です。インバウンドを含む旅行者の感覚を、日々の運営に反映しています。",
+        body: "代表自身が、家族で国内外を旅しながら暮らしてきた旅行者です。その目線を運営に生かしています。",
       },
       {
         title: "各エリアに現地チーム",
-        body: "札幌・旭川・宮古島それぞれに現地チームがいます。予約対応から清掃まで、自社で行います。",
+        body: "札幌・旭川・宮古島のそれぞれに拠点と管理チームがあります。予約対応から清掃まで自社で行い、現地できめ細かくサポートします。",
       },
       {
         title: "外国人オーナー様には英語で対応",
@@ -164,16 +203,50 @@ const copy = {
     statsGuest: `All ${facilities} properties we operate hold Airbnb's Guest Favorite badge.`,
     statsAsOf: `As of ${asOf.en}`,
 
+    showcaseLabel: "OUR PROPERTIES",
+    showcaseTitle: "A Few of the Properties We Operate",
+    showcaseSize: (sqm: number, capacity: number) => `${sqm} m² · Sleeps ${capacity}`,
+    showcaseRating: (rating: string, reviews: number) => `${rating} · ${reviews} reviews`,
+    showcaseFavorite: "Airbnb Guest Favorite",
+    showcaseAward: "Booking.com Traveller Review Awards winner, 3 years running",
+    showcaseLink: "View on Airbnb",
+    showcasePhotoAlt: (name: string) => `Living room at ${name}`,
+    showcaseNote: `Ratings and review counts as of ${OWNER_SHOWCASE_AS_OF.en}.`,
+
+    leadsLink: "See our operations team",
+    leadsHref: "/en/operations",
+
+    ceoLabel: "MEET OUR CEO",
+    ceoTitle: ["A family of travelers, ", "looking after your property."],
+    ceoBody: [
+      "Hello, I'm Yongi Nishihara, the CEO.",
+      "After graduating from Sophia University's Faculty of Economics, I joined Mitsui & Co., Ltd. The longer I worked, the more I wanted to see the world, and in 2019 I set out on my own.",
+      "Since then, my family and I have lived on the move, in Japan and abroad: Singapore, Sri Lanka, Kuala Lumpur, Chiang Mai, Bali, Lombok, Hawaii, California, and then Miyakojima and Hokkaido. Traveling with our children in a way that felt more like living in each place than visiting it, we learned firsthand how much a good place to stay matters, and where one can fall short.",
+      "Cleanliness, clear instructions, a quick reply when something goes wrong. One by one, we have built the things we wished for as travelers into our own properties.",
+      `We opened our first property in 2022. Today we operate ${facilities}, and every one of them is an Airbnb Guest Favorite.`,
+      "The local teams in each area are what make this work. Sapporo, Asahikawa and Miyakojima each have their own base and management structure, and local staff take care of everything from cleaning and guest communication to unexpected problems.",
+      "We will run your property to the same standard as our own, with the same team.",
+    ],
+    ceoCareerTitle: "Background",
+    ceoCareer: [
+      "1986: Born in Tokyo",
+      "Graduated from Sophia University, Faculty of Economics; joined Mitsui & Co., Ltd.",
+      "2019: Went independent and founded a tourism charter business in Sri Lanka",
+      "2022: Started the accommodation business (Miyakojima and Hokkaido)",
+      "2025: Founded COZY STAY HOKKAIDO Co., Ltd.",
+    ],
+    ceoSignature: "Yongi Nishihara, CEO, COZY STAY HOKKAIDO Co., Ltd.",
+
     reasonsLabel: "WHY US",
     reasonsTitle: "Why Owners Choose Us",
     reasons: [
       {
         title: "Run from a traveler's point of view",
-        body: "Our CEO lives overseas and has spent many years abroad as a traveler. That perspective, including that of inbound visitors to Japan, shapes how we run each property.",
+        body: "Our CEO is a traveler too, having lived on the move with family across Japan and abroad. That point of view shapes how we run every property.",
       },
       {
         title: "A local team in every area",
-        body: "We have our own local teams in Sapporo, Asahikawa and Miyakojima. From guest messaging to cleaning, the work is done in-house.",
+        body: "Sapporo, Asahikawa and Miyakojima each have their own base and management team. We handle everything in-house, from guest messaging to cleaning, with close support on the ground.",
       },
       {
         title: "English support for overseas owners",
@@ -354,8 +427,76 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
         </div>
       </section>
 
+      {/* ── 運営している宿の一例（内容は src/data/owners.ts の OWNER_SHOWCASE） ── */}
+      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+        <div className="max-w-5xl mx-auto">
+          <SectionTitle label={t.showcaseLabel} title={t.showcaseTitle} />
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {OWNER_SHOWCASE.map((item) => (
+              <div key={item.name} className="bg-white border border-cream-200 overflow-hidden flex flex-col">
+                <div className="relative aspect-[3/2]">
+                  <Image
+                    src={item.photo}
+                    alt={t.showcasePhotoAlt(item.name)}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <p>
+                    <span className="inline-block px-2 py-0.5 text-xs font-medium text-navy-700 border border-navy-600 font-sans">
+                      {AREA_LABEL[item.area][lang]}
+                    </span>
+                  </p>
+                  <h3 style={serif} className="mt-3 text-navy-800 text-base font-semibold leading-snug">
+                    {item.name}
+                  </h3>
+                  <p className="mt-2 text-gray-500 text-sm font-sans">
+                    {t.showcaseSize(item.sizeSqm, item.capacity)}
+                  </p>
+                  <p className="mt-1 flex items-center gap-1.5 text-navy-800 text-sm font-medium font-sans">
+                    <svg className="w-4 h-4 text-gold-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    {t.showcaseRating(item.rating, item.reviews)}
+                  </p>
+                  {item.guestFavorite && (
+                    <p className="mt-3">
+                      <span className="inline-block border border-gold-500 text-gold-600 text-xs font-medium font-sans tracking-wide px-2.5 py-1">
+                        {t.showcaseFavorite}
+                      </span>
+                    </p>
+                  )}
+                  {item.bookingAward && (
+                    <p className="mt-2 text-xs text-gray-600 font-sans leading-relaxed">{t.showcaseAward}</p>
+                  )}
+                  <p className="mt-auto pt-5">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-navy-700 border border-navy-600 px-4 py-2 hover:bg-navy-800 hover:text-white hover:border-navy-800 transition-all duration-200 font-sans"
+                    >
+                      {t.showcaseLink}
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-gray-400 font-sans">
+            {lang === "ja" ? "※ " : "* "}
+            {t.showcaseNote}
+          </p>
+        </div>
+      </section>
+
       {/* ── Reasons ── */}
-      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-b border-cream-200">
+      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.reasonsLabel} title={t.reasonsTitle} />
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -379,6 +520,32 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                     {reason.title}
                   </h3>
                   <p className="text-gray-500 text-sm leading-relaxed font-sans">{reason.body}</p>
+                  {i === 1 && (
+                    <>
+                      <dl className="mt-4 pt-4 border-t border-cream-200 space-y-1.5 text-xs font-sans">
+                        {OWNER_AREA_LEADS.map((lead) => (
+                          <div key={lead.title.ja} className="flex flex-wrap gap-x-1">
+                            <dt className="text-gray-500">
+                              {lead.title[lang]}
+                              {lang === "ja" ? "：" : ":"}
+                            </dt>
+                            <dd className="text-navy-800 font-medium">{lead.name[lang]}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <p className="mt-4">
+                        <Link
+                          href={t.leadsHref}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-navy-600 underline underline-offset-4 hover:text-navy-800 transition-colors font-sans"
+                        >
+                          {t.leadsLink}
+                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </Link>
+                      </p>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -386,8 +553,52 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
         </div>
       </section>
 
+      {/* ── 代表紹介（写真は src/data/owners.ts の OWNER_CEO_PHOTO） ── */}
+      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 relative isolate lg:sticky lg:top-28">
+            <div className="relative aspect-[3/2] overflow-hidden">
+              <Image
+                src={OWNER_CEO_PHOTO.src}
+                alt={OWNER_CEO_PHOTO.alt[lang]}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 420px"
+              />
+            </div>
+            <div className="hidden lg:block absolute -bottom-3 -left-3 w-full h-full border border-gold-400 -z-10" />
+          </div>
+          <div className="lg:col-span-7">
+            {/* 見出しは読点の位置で改行する（SectionTitle と同じ体裁） */}
+            <p className="text-gold-500 text-xs tracking-[0.35em] uppercase font-sans mb-2">{t.ceoLabel}</p>
+            <h2 style={serif} className="text-navy-800 text-2xl lg:text-3xl font-semibold tracking-wide leading-snug lg:leading-snug">
+              {t.ceoTitle[0]}
+              <br />
+              {t.ceoTitle[1]}
+            </h2>
+            <div className="mt-4 w-10 h-px bg-gold-500" />
+            <div className="mt-8 space-y-5 text-sm text-gray-600 leading-loose font-sans">
+              {t.ceoBody.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="mt-8 pt-6 border-t border-cream-200">
+              <p className="text-gold-600 text-xs font-medium tracking-widest font-sans mb-3">{t.ceoCareerTitle}</p>
+              <ul className="space-y-1.5 text-xs text-gray-500 leading-relaxed font-sans">
+                {t.ceoCareer.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <p style={serif} className="mt-8 text-navy-800 text-sm font-semibold tracking-wide text-right">
+              {t.ceoSignature}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── Pricing ── */}
-      <section id="pricing" className="bg-white py-20 px-5 sm:px-8 lg:px-10 scroll-mt-16 lg:scroll-mt-20">
+      <section id="pricing" className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200 scroll-mt-16 lg:scroll-mt-20">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.pricingLabel} title={t.pricingTitle} description={t.pricingNote} />
           <dl className="mt-10 border-t border-cream-200">
@@ -415,7 +626,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Slots ── */}
-      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
+      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.slotsLabel} title={t.slotsTitle} description={t.slotsDesc} />
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -456,7 +667,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Flow ── */}
-      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.flowLabel} title={t.flowTitle} />
           {/* 写真枠 5/5：OWNER_PHOTOS.flow */}
@@ -471,7 +682,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           </div>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {t.flows.map((flow) => (
-              <div key={flow.title} className="border border-cream-200 p-6 sm:p-8">
+              <div key={flow.title} className="bg-white border border-cream-200 p-6 sm:p-8">
                 <h3 style={serif} className="text-navy-800 text-lg font-semibold mb-6">
                   {flow.title}
                 </h3>
@@ -500,7 +711,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
+      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <SectionTitle label={t.faqLabel} title={t.faqTitle} />
           <dl className="mt-10 space-y-4">
@@ -527,7 +738,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Inquiry form ── */}
-      <section id="inquiry" className="bg-white py-20 px-5 sm:px-8 lg:px-10 scroll-mt-16 lg:scroll-mt-20">
+      <section id="inquiry" className="bg-white py-20 px-5 sm:px-8 lg:px-10 border-t border-cream-200 scroll-mt-16 lg:scroll-mt-20">
         <div className="max-w-3xl mx-auto">
           <SectionTitle label={t.formLabel} title={t.formTitle} description={t.formDesc} />
           <OwnerInquiryForm lang={lang} />

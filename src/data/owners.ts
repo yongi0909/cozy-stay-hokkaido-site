@@ -33,7 +33,7 @@ export const OWNER_STATS = {
 };
 
 /**
- * オーナー様向けページの写真（5枠）。
+ * オーナー様向けページの写真（冒頭・選ばれる理由・流れの5枠）。
  *
  * 差し替え方：public/images/owners/ にある同じ名前のファイルを、新しい写真で上書きするだけ。
  * 　　hero.jpg     … 冒頭
@@ -55,6 +55,78 @@ export const OWNER_PHOTOS = {
   ],
   flow: { src: "/images/owners/flow.jpg", alt: photoAlt },
 };
+
+/**
+ * 「運営している宿の一例」の3枚のカード。写真・数字・リンクはここで変える。
+ * 写真は public/images/owners/ の同じ名前のファイルを上書きすれば差し替わる。
+ * 評価・レビュー件数を更新したら、下の OWNER_SHOWCASE_AS_OF（○年○月時点）も直すこと。
+ */
+export const OWNER_SHOWCASE: {
+  area: OwnerArea;
+  name: string;
+  photo: string;
+  sizeSqm: number;
+  capacity: number;
+  rating: string;
+  reviews: number;
+  guestFavorite: boolean;
+  /** Booking.com Traveller Review Awards 3年連続受賞の一行を出すか（受賞年は書かない） */
+  bookingAward: boolean;
+  url: string;
+}[] = [
+  {
+    area: "sapporo",
+    name: "Cozy Stay Sapporo Central Nakajima 1706",
+    photo: "/images/owners/showcase-sapporo.jpg",
+    sizeSqm: 35,
+    capacity: 4,
+    rating: "5.0",
+    reviews: 99,
+    guestFavorite: true,
+    bookingAward: false,
+    url: "https://airbnb.jp/h/cssc1706",
+  },
+  {
+    area: "asahikawa",
+    name: "Cozy Stay Pippu",
+    photo: "/images/owners/showcase-asahikawa.jpg",
+    sizeSqm: 111,
+    capacity: 8,
+    rating: "4.99",
+    reviews: 72,
+    guestFavorite: true,
+    bookingAward: false,
+    url: "https://airbnb.jp/h/pippu",
+  },
+  {
+    area: "miyako",
+    name: "The Villa Miyako",
+    photo: "/images/owners/showcase-miyako.jpg",
+    sizeSqm: 100,
+    capacity: 8,
+    rating: "4.98",
+    reviews: 176,
+    guestFavorite: true,
+    bookingAward: true,
+    url: "https://airbnb.jp/h/the-villa-miyako",
+  },
+];
+
+export const OWNER_SHOWCASE_AS_OF = { ja: "2026年12月", en: "December 2026" };
+
+/** 代表紹介の写真（家族写真）。alt には子どもの名前・年齢を書かないこと。 */
+export const OWNER_CEO_PHOTO = {
+  src: "/images/owners/ceo-family.jpg",
+  alt: { ja: "代表の西原と家族", en: "Yongi Nishihara, CEO, with family" },
+};
+
+/** 各エリアの責任者（「選ばれる理由」に表示）。会社概要・運営体制ページの肩書きとそろえること。 */
+export const OWNER_AREA_LEADS = [
+  { title: { ja: "札幌統括", en: "Sapporo Area Manager" }, name: { ja: "田澤 政信", en: "Masanobu Tazawa" } },
+  { title: { ja: "旭川統括", en: "Asahikawa Area Manager" }, name: { ja: "岸 真由美", en: "Mayumi Kishi" } },
+  { title: { ja: "宮古島統括", en: "Miyakojima Area Manager" }, name: { ja: "下里 乃彩", en: "Noa Shimozato" } },
+  { title: { ja: "清掃統括", en: "Head of Cleaning" }, name: { ja: "夏堀 美香子", en: "Mikako Natsuhori" } },
+];
 
 /** 料金の目安（すべて税別）。 */
 export const OWNER_PRICING = {

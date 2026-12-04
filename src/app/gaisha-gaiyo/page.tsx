@@ -46,7 +46,7 @@ const staff = [
   {
     name: "岸真由美（Mayumi Kishi）",
     nameReading: "きし まゆみ",
-    role: "事業統括 兼 旭川マネージャー",
+    role: "旭川統括",
     bio: "旭川エリアの運営全般を担当しながら、会社全体の事業推進にも携わります。現場マネジメントから事業戦略の立案まで、幅広く貢献しています。",
     hasPhoto: true,
     isRepresentative: false,
@@ -54,7 +54,7 @@ const staff = [
   {
     name: "田澤政信（Masanobu Tazawa）",
     nameReading: "たざわ まさのぶ",
-    role: "札幌マネージャー（清掃・施設管理担当）",
+    role: "札幌統括",
     bio: "札幌エリアにおける清掃スタッフの手配・配置を統括し、全施設の品質維持を責任を持って担います。",
     hasPhoto: false,
     isRepresentative: false,
@@ -62,8 +62,16 @@ const staff = [
   {
     name: "夏堀美香子（Mikako Natsuhori）",
     nameReading: "なつほり みかこ",
-    role: "札幌 ゲスト対応",
+    role: "清掃統括",
     bio: "札幌エリアのゲスト問い合わせ・チェックイン対応を担当。迅速かつ丁寧な対応で、ゲストの安心と満足を支えています。",
+    hasPhoto: false,
+    isRepresentative: false,
+  },
+  {
+    name: "下里乃彩（Noa Shimozato）",
+    nameReading: "しもざと のあ",
+    role: "宮古島統括",
+    bio: "宮古島エリアの運営を統括します。",
     hasPhoto: false,
     isRepresentative: false,
   },

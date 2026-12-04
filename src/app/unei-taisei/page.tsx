@@ -8,7 +8,7 @@ const roles = [
     members: [
       {
         name: "夏堀美香子",
-        role: "ゲスト問い合わせ対応",
+        role: "清掃統括",
         detail:
           "チェックイン・チェックアウト、ゲストからの問い合わせ、緊急連絡の一次対応を担当します。迅速な応答でゲストの安心を確保します。",
         icon: (
@@ -19,7 +19,7 @@ const roles = [
       },
       {
         name: "田澤政信",
-        role: "札幌エリア統括 / 清掃スタッフ配置・施設管理",
+        role: "札幌統括",
         detail:
           "札幌エリア全施設の清掃スタッフを手配・管理します。チェックアウト後の清掃手配から品質チェックまで一括して担当します。",
         icon: (
@@ -36,12 +36,29 @@ const roles = [
     members: [
       {
         name: "岸真由美",
-        role: "旭川エリア統括 / ゲスト問い合わせ対応 / 清掃スタッフ配置・施設管理",
+        role: "旭川統括",
         detail:
           "旭川エリアのゲスト対応から施設管理、清掃手配まで、エリアマネージャーとして全業務を統括します。",
         icon: (
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    area: "宮古島",
+    color: "navy",
+    members: [
+      {
+        name: "下里乃彩",
+        role: "宮古島統括",
+        detail: "宮古島エリアの運営を統括します。",
+        icon: (
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         ),
       },
@@ -111,8 +128,8 @@ export default function UneiTaiseiPage() {
               <div className="w-px h-8 bg-gold-500" />
             </div>
 
-            {/* Two Areas */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Areas */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {roles.map((area) => (
                 <div key={area.area} className="border border-cream-200 overflow-hidden">
                   <div

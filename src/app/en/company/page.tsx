@@ -46,7 +46,7 @@ const staff = [
   {
     name: "Mayumi Kishi（岸真由美）",
     nameReading: "",
-    role: "Business Director & Asahikawa Area Manager",
+    role: "Asahikawa Area Manager",
     bio: "Oversees all operations in the Asahikawa area while contributing to overall business advancement. Handles a wide range of responsibilities from on-site management to business strategy planning.",
     hasPhoto: true,
     isRepresentative: false,
@@ -54,7 +54,7 @@ const staff = [
   {
     name: "Masanobu Tazawa（田澤政信）",
     nameReading: "",
-    role: "Sapporo Area Manager — Housekeeping & Facility Management",
+    role: "Sapporo Area Manager",
     bio: "Oversees the coordination and scheduling of housekeeping staff across all Sapporo properties, ensuring quality standards are consistently maintained.",
     hasPhoto: false,
     isRepresentative: false,
@@ -62,8 +62,16 @@ const staff = [
   {
     name: "Mikako Natsuhori（夏堀美香子）",
     nameReading: "",
-    role: "Sapporo Guest Relations",
+    role: "Head of Cleaning",
     bio: "Handles guest inquiries and check-in coordination in the Sapporo area. Delivers prompt and attentive service to ensure guest peace of mind and satisfaction.",
+    hasPhoto: false,
+    isRepresentative: false,
+  },
+  {
+    name: "Noa Shimozato（下里乃彩）",
+    nameReading: "",
+    role: "Miyakojima Area Manager",
+    bio: "Leads operations in the Miyakojima area.",
     hasPhoto: false,
     isRepresentative: false,
   },

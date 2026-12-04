@@ -8,7 +8,7 @@ const roles = [
     members: [
       {
         name: "Mikako Natsuhori",
-        role: "Guest Support",
+        role: "Head of Cleaning",
         detail:
           "Responsible for check-in/check-out support, guest inquiries, and handling urgent communications to ensure a smooth and comfortable stay.",
         icon: (
@@ -19,7 +19,7 @@ const roles = [
       },
       {
         name: "Masanobu Tazawa",
-        role: "Sapporo Area Manager / Cleaning & Property Management",
+        role: "Sapporo Area Manager",
         detail:
           "Oversees operations across the Sapporo area, including cleaning staff coordination and overall property management to maintain quality standards.",
         icon: (
@@ -36,12 +36,29 @@ const roles = [
     members: [
       {
         name: "Mayumi Kishi",
-        role: "Asahikawa Area Manager / Guest Support / Cleaning & Property Management",
+        role: "Asahikawa Area Manager",
         detail:
           "Leads operations in the Asahikawa area, covering guest support, property management, and cleaning coordination.",
         icon: (
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    area: "Miyakojima Area",
+    color: "navy",
+    members: [
+      {
+        name: "Noa Shimozato",
+        role: "Miyakojima Area Manager",
+        detail: "Leads operations in the Miyakojima area.",
+        icon: (
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         ),
       },
@@ -111,8 +128,8 @@ export default function EnOperationsPage() {
               <div className="w-px h-8 bg-gold-500" />
             </div>
 
-            {/* Two Areas */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Areas */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {roles.map((area) => (
                 <div key={area.area} className="border border-cream-200 overflow-hidden">
                   <div
