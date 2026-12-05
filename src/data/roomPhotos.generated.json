@@ -1,4 +1,11 @@
 {
+  "asahiyamazoo": [
+    "/images/rooms/asahiyamazoo/CSAZ-01.jpg",
+    "/images/rooms/asahiyamazoo/CSAZ-02.jpg",
+    "/images/rooms/asahiyamazoo/CSAZ-03.jpg",
+    "/images/rooms/asahiyamazoo/CSAZ-04.jpg",
+    "/images/rooms/asahiyamazoo/CSAZ-05.jpg"
+  ],
   "cn301": [
     "/images/rooms/cn301/CN301-01.jpg",
     "/images/rooms/cn301/CN301-02.jpg",
@@ -173,11 +180,25 @@
     "/images/rooms/nc502/C502-04.jpg",
     "/images/rooms/nc502/C502-05.jpg"
   ],
+  "nupuri": [
+    "/images/rooms/nupuri/CSHN-01.jpg",
+    "/images/rooms/nupuri/CSHN-02.jpg",
+    "/images/rooms/nupuri/CSHN-03.jpg",
+    "/images/rooms/nupuri/CSHN-04.jpg",
+    "/images/rooms/nupuri/CSHN-05.jpg"
+  ],
   "pippu": [
     "/images/rooms/pippu/CSP-01.jpg",
     "/images/rooms/pippu/CSP-02.jpg",
     "/images/rooms/pippu/CSP-03.jpg",
     "/images/rooms/pippu/CSP-04.jpg",
     "/images/rooms/pippu/CSP-05.jpg"
+  ],
+  "wakka": [
+    "/images/rooms/wakka/CSHW-01.jpg",
+    "/images/rooms/wakka/CSHW-02.jpg",
+    "/images/rooms/wakka/CSHW-03.jpg",
+    "/images/rooms/wakka/CSHW-04.jpg",
+    "/images/rooms/wakka/CSHW-05.jpg"
   ]
 }

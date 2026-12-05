@@ -410,29 +410,30 @@ export const properties: Property[] = [
       "/images/rooms/pippu/CSP-05.jpg",
     ],
   },
-  // 写真は準備中。public/images/rooms/<id>/ に画像を置けば自動で表示される（コードの変更は不要）
+  // 旭川・東川エリアの新規施設。写真は public/images/rooms/<id>/ に配置済み
+  // （scripts/list-room-photos.mjs がビルド前に一覧化する）。
   {
     id: "asahiyamazoo",
     name: "Cozy Stay Asahiyama Zoo",
     area: "asahikawa",
     areaLabel: "旭川",
     description: "旭山動物園まで15分。本格的な和室を備えた、95㎡の一戸建てです。",
-    bookingUrl: "https://airbnb.jp/h/csasahiyamazoo",
+    bookingUrl: "https://booking.cozystayhokkaido.jp/properties/cozy-stay-asahiyama-zoo",
   },
   {
     id: "wakka",
-    name: "Higashikawa Wakka",
+    name: "Cozy Stay Higashikawa Wakka",
     area: "asahikawa",
     areaLabel: "東川",
     description: "2026年新築、4LDK・約100㎡の一戸建て。道の駅まで徒歩8分、空港まで10分です。",
-    bookingUrl: "https://airbnb.jp/h/csh-wakka",
+    bookingUrl: "https://booking.cozystayhokkaido.jp/properties/cozy-stay-higashikawa-wakka",
   },
   {
     id: "nupuri",
-    name: "Higashikawa Nupuri",
+    name: "Cozy Stay Higashikawa Nupuri",
     area: "asahikawa",
     areaLabel: "東川",
     description: "2026年新築、4LDK・約100㎡の一戸建て。道の駅まで徒歩8分、空港まで10分です。",
-    bookingUrl: "https://airbnb.jp/h/csh-nupuri",
+    bookingUrl: "https://booking.cozystayhokkaido.jp/properties/cozy-stay-higashikawa-nupuri",
   },
 ];
