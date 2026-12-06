@@ -42,6 +42,16 @@ body {
   font-family: var(--font-sans);
 }
 
+/*
+ * 見出しの書体（明朝体）。見出しや数字は var(--font-serif) を指定している。
+ * 日本語のページだけに効かせる：英語のページ（src/app/en/layout.tsx が .en-page の目印を付ける）では
+ * --font-serif を定義しないので、これまでどおりの書体（ゴシック体）で表示される。
+ * 書体の本体（--font-serif-jp）は src/app/layout.tsx で body に付けているので、ここも body に書く。
+ */
+body:not(:has(.en-page)) {
+  --font-serif: var(--font-serif-jp), 'Hiragino Mincho ProN', 'ヒラギノ明朝 ProN W3', 'Yu Mincho', '游明朝', serif;
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
 }

@@ -54,7 +54,14 @@ export default function Footer() {
                 }}
                 className="text-white text-lg font-semibold leading-snug"
               >
-                {isEnglish ? "COZY STAY HOKKAIDO" : "COZY STAY北海道株式会社"}
+                {/* 日本語：1行に収まらないときは「COZY STAY」の後ろで改行する（社名の途中で折り返さない） */}
+                {isEnglish ? (
+                  "COZY STAY HOKKAIDO"
+                ) : (
+                  <>
+                    COZY STAY<span className="inline-block">北海道株式会社</span>
+                  </>
+                )}
               </span>
             </Link>
             <p className="text-sm text-white/60 leading-relaxed">

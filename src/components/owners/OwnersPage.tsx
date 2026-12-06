@@ -71,7 +71,7 @@ const copy = {
     feeLabel: "REVENUE",
     feeTitle: ["手数料の安さより、", "手残りで選んでください"],
     feeBody:
-      "民泊の売上は、**レビューの評価で大きく変わります**。評価の高い宿は検索で上位に表示され、予約が入りやすく、単価も上げられます。米国の民泊データ会社AirDNAの分析では、Airbnbで評価上位5%・10%に入る一棟貸しは、同じ街のゲストチョイスではない物件より、1部屋あたりの売上が**13〜14%高い**とされています。",
+      "民泊の売上は、**レビューの評価で大きく変わります**。評価の高い宿は検索で上位に表示されやすく、予約が入りやすく、単価も上げやすくなります。米国の民泊データ会社AirDNAの分析では、Airbnbで評価上位5%・10%に入る一棟貸しは、同じ街のゲストチョイスではない物件より、1部屋あたりの売上が**13〜14%高い**とされています。",
     feeColOther: `手数料${feeExample.otherRatePercent}%の他社`,
     feeColOurs: `当社（${feeExample.ourRatePercent}%）`,
     feeRowRevenue: "月の売上",
@@ -79,7 +79,7 @@ const copy = {
     feeRowKeep: "オーナー様の手残り",
     feeUplift: "（1割増の場合）",
     feeMoney: (amount: number) => `${amount / 10000}万円`,
-    feePunch: "売上が**6〜7%**上がれば、手数料の差は取り戻せます。",
+    feePunch: ["売上が**6〜7%**上がれば、", "手数料の差は取り戻せます。"],
     feeNotes: ["試算です。売上の増加を保証するものではありません。", "出典：AirDNA"],
 
     leadsLink: "運営体制を見る",
@@ -237,7 +237,7 @@ const copy = {
     feeLabel: "REVENUE",
     feeTitle: ["Judge by what you keep,", "not by the fee"],
     feeBody:
-      "Revenue from a vacation rental **depends heavily on its reviews**. Highly rated homes rank higher in search, get booked more often and can charge more. According to AirDNA, a US short-term rental data firm, entire homes in Airbnb's top 5% and 10% earn **13 to 14% more revenue** per available night than non-Guest Favorite homes in the same city.",
+      "Revenue from a vacation rental **depends heavily on its reviews**. Highly rated homes tend to rank higher in search, get booked more often and command higher rates. According to AirDNA, a US short-term rental data firm, entire homes in Airbnb's top 5% and 10% earn **13 to 14% more revenue** per available night than non-Guest Favorite homes in the same city.",
     feeColOther: `Another company (${feeExample.otherRatePercent}% fee)`,
     feeColOurs: `Us (${feeExample.ourRatePercent}% fee)`,
     feeRowRevenue: "Monthly revenue",
@@ -245,7 +245,7 @@ const copy = {
     feeRowKeep: "What you keep",
     feeUplift: "(if revenue rises 10%)",
     feeMoney: (amount: number) => `¥${yen(amount)}`,
-    feePunch: "A revenue increase of **6 to 7%** covers the difference in fees.",
+    feePunch: ["A revenue increase of **6 to 7%**", "covers the difference in fees."],
     feeNotes: ["This is an illustration, not a guarantee of higher revenue.", "Source: AirDNA"],
 
     leadsLink: "See our operations team",
@@ -452,8 +452,9 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           <p className="text-gold-400 text-xs tracking-[0.35em] uppercase font-sans mb-3">
             {t.heroLabel}
           </p>
-          {/* 検索対策のため、サービス名と地名の入った一行を h1 のまま小さなラベルとして残している */}
-          <h1 className="text-white/75 text-xs sm:text-sm font-medium font-sans tracking-wide leading-relaxed">
+          {/* 検索対策のため、サービス名と地名の入った一行を h1 のまま小さなラベルとして残している。
+              小さい文字なので明朝体にせず、ゴシック体のままにする（font-sans! で見出しの既定を上書き）。 */}
+          <h1 className="text-white/75 text-xs sm:text-sm font-medium font-sans! tracking-wide leading-relaxed">
             {t.heroService}
           </h1>
           {/* 大見出し：折り返すときは読点の位置（英語は2つのまとまりの間）で改行する */}
@@ -529,7 +530,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       {/* ── 大きな数字の帯（数字は src/data/stats.ts。PCは横に4つ、スマホは2×2） ── */}
       <section className="bg-navy-800 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 lg:py-24">
-          <h2 className="sr-only">{t.statsTitle}</h2>
+          <h2 className="sr-only font-sans!">{t.statsTitle}</h2>
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-12">
             {t.stats.map((stat, i) => (
               <div
@@ -685,7 +686,13 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           </table>
 
           <p style={serif} className="mt-12 text-navy-800 text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-center leading-relaxed text-balance">
-            {rich(t.feePunch, "text-gold-600 text-[1.25em]")}
+            {/* 折り返すときは2つのまとまりの間で改行する（語句の途中で折り返さない） */}
+            {t.feePunch.map((part, i) => (
+              <span key={part}>
+                {i > 0 && lang === "en" && " "}
+                <span className="inline-block">{rich(part, "text-gold-600 text-[1.25em]")}</span>
+              </span>
+            ))}
           </p>
           <ul className="mt-6 space-y-1 text-xs text-gray-500 text-center font-sans leading-relaxed">
             {t.feeNotes.map((note) => (
@@ -720,7 +727,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                   <p style={serif} className="text-gold-500 text-sm font-bold tracking-widest mb-2">
                     {String(i + 1).padStart(2, "0")}
                   </p>
-                  <h3 style={serif} className="text-navy-800 text-lg font-bold mb-3 leading-snug">
+                  <h3 style={serif} className="text-navy-800 text-lg font-bold mb-3 leading-snug text-balance">
                     {reason.title}
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed font-sans">
@@ -777,7 +784,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           <div className="lg:col-span-7">
             {/* 見出しは読点の位置で改行する（ほかのセクションの見出しと同じ体裁） */}
             <p className="text-gold-500 text-xs tracking-[0.35em] uppercase font-sans mb-3">{t.ceoLabel}</p>
-            <h2 style={serif} className="text-navy-800 text-[length:clamp(1.35rem,6.6vw,1.7rem)] sm:text-3xl lg:text-4xl font-bold tracking-wide leading-snug">
+            <h2 style={serif} className="text-navy-800 text-[length:clamp(1.2rem,6.1vw,1.7rem)] sm:text-3xl lg:text-4xl font-bold tracking-wide leading-snug">
               {t.ceoTitle[0]}
               <br />
               {t.ceoTitle[1]}
@@ -889,7 +896,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {t.flows.map((flow) => (
               <div key={flow.title} className="bg-white border border-cream-200 p-6 sm:p-8">
-                <h3 style={serif} className="text-navy-800 text-lg font-semibold mb-6">
+                <h3 style={serif} className="text-navy-800 text-lg font-semibold mb-6 text-balance">
                   {flow.title}
                 </h3>
                 <ol className="relative flex flex-col gap-4">
@@ -927,7 +934,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                   <span style={serif} className="flex-shrink-0 text-gold-500 text-base font-semibold leading-relaxed">
                     Q
                   </span>{" "}
-                  <span style={serif} className="text-navy-800 text-base font-semibold leading-relaxed">
+                  <span style={serif} className="text-navy-800 text-base font-semibold leading-relaxed text-balance">
                     {faq.q}
                   </span>
                 </dt>

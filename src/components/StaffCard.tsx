@@ -64,7 +64,15 @@ export default function StaffCard({
           style={{ fontFamily: "var(--font-serif)" }}
           className="text-navy-800 text-xl font-semibold tracking-wide"
         >
-          {name}
+          {/* 「氏名（ローマ字）」が1行に収まらないときは、ローマ字の途中ではなく括弧の前で改行する */}
+          {name.includes("（") ? (
+            <>
+              {name.slice(0, name.indexOf("（"))}
+              <span className="inline-block">{name.slice(name.indexOf("（"))}</span>
+            </>
+          ) : (
+            name
+          )}
         </h3>
         <p className="text-gold-600 text-sm font-medium mt-1 mb-4 font-sans">{role}</p>
         {bio && (
