@@ -21,19 +21,38 @@ const yen = (amount: number) => amount.toLocaleString("en-US");
 const { facilities, reviews, rating, guestFavoriteAverage, asOf } = OWNER_STATS;
 const price = OWNER_PRICING;
 
-/* 比較表（試算）の金額。元の数字は src/data/owners.ts の OWNER_FEE_EXAMPLE と OWNER_PRICING。 */
+/*
+ * 比較表（試算）の金額と、そこから作る文。元の数字は src/data/owners.ts の OWNER_FEE_EXAMPLE と OWNER_PRICING。
+ * 表の金額も「○割増の場合」「手残りの差」の文も、すべてここで計算するので、表と文がずれない。
+ */
 const feeExample = (() => {
-  const { otherRatePercent, otherRevenueYen, ourRevenueYen } = OWNER_FEE_EXAMPLE;
-  const otherFee = (otherRevenueYen * otherRatePercent) / 100;
-  const ourFee = (ourRevenueYen * price.managementRatePercent) / 100;
+  const { otherRatePercent, otherRevenueYen, upliftPercent } = OWNER_FEE_EXAMPLE;
+  const ourRevenueYen = Math.round((otherRevenueYen * (100 + upliftPercent)) / 100);
+  const otherFee = Math.round((otherRevenueYen * otherRatePercent) / 100);
+  const ourFee = Math.round((ourRevenueYen * price.managementRatePercent) / 100);
+  const keep = { other: otherRevenueYen - otherFee, ours: ourRevenueYen - ourFee };
+  const diffMonthly = keep.ours - keep.other;
   return {
     otherRatePercent,
     ourRatePercent: price.managementRatePercent,
+    upliftPercent,
     revenue: { other: otherRevenueYen, ours: ourRevenueYen },
     fee: { other: otherFee, ours: ourFee },
-    keep: { other: otherRevenueYen - otherFee, ours: ourRevenueYen - ourFee },
+    keep,
+    diffMonthly,
+    diffYearly: diffMonthly * 12,
   };
 })();
+
+/** 円 → 「62.4」のような万円の数字（小数1桁まで） */
+const man = (amount: number) => String(Math.round(amount / 1000) / 10);
+/** 30 → 「3割増」、25 → 「25%増」 */
+const upliftJa = feeExample.upliftPercent % 10 === 0 ? `${feeExample.upliftPercent / 10}割増` : `${feeExample.upliftPercent}%増`;
+/** 英語の年額：100万円以上は「¥1.37 million」、それ未満は「¥960,000」 */
+const yearlyEn =
+  feeExample.diffYearly >= 1000000
+    ? `¥${String(Math.round(feeExample.diffYearly / 10000) / 100)} million`
+    : `¥${yen(feeExample.diffYearly)}`;
 
 /*
  * 文言は日本語・英語をここで並べて管理する。数字は src/data/owners.ts から読む。
@@ -71,16 +90,18 @@ const copy = {
     feeLabel: "REVENUE",
     feeTitle: ["手数料の安さより、", "手残りで選んでください"],
     feeBody:
-      "民泊の売上は、**レビューの評価で大きく変わります**。評価の高い宿は検索で上位に表示されやすく、予約が入りやすく、単価も上げやすくなります。米国の民泊データ会社AirDNAの分析では、Airbnbで評価上位5%・10%に入る一棟貸しは、同じ街のゲストチョイスではない物件より、1部屋あたりの売上が**13〜14%高い**とされています。",
+      "民泊の売上は、**レビューの評価で大きく変わります**。評価の高い宿は検索で上位に表示されやすく、予約が入りやすく、単価も上げやすくなります。米国の民泊データ会社AirROIの分析では、ゲストチョイスとスーパーホストの両方を持つ物件は、どちらも持たない近くの似た物件より、年間の売上が**44%多い**という傾向が出ています。当社は全施設がゲストチョイスで、ホストはスーパーホストです。",
+    feeTableNote: ["今の物件がゲストチョイスも", "スーパーホストも持っていない場合の試算"],
     feeColOther: `手数料${feeExample.otherRatePercent}%の他社`,
     feeColOurs: `当社（${feeExample.ourRatePercent}%）`,
     feeRowRevenue: "月の売上",
     feeRowFee: "手数料",
     feeRowKeep: "オーナー様の手残り",
-    feeUplift: "（1割増の場合）",
-    feeMoney: (amount: number) => `${amount / 10000}万円`,
+    feeUplift: `（${upliftJa}の場合）`,
+    feeMoney: (amount: number) => `${man(amount)}万円`,
+    feeDiff: `手残りの差：**月${man(feeExample.diffMonthly)}万円**（年間約${Math.round(feeExample.diffYearly / 10000)}万円）`,
     feePunch: ["売上が**6〜7%**上がれば、", "手数料の差は取り戻せます。"],
-    feeNotes: ["試算です。売上の増加を保証するものではありません。", "出典：AirDNA"],
+    feeNotes: ["試算です。データは傾向を示すもので、売上の増加を保証するものではありません。", "出典：AirROI（2026年10月）"],
 
     leadsLink: "運営体制を見る",
     leadsHref: "/unei-taisei",
@@ -237,16 +258,18 @@ const copy = {
     feeLabel: "REVENUE",
     feeTitle: ["Judge by what you keep,", "not by the fee"],
     feeBody:
-      "Revenue from a vacation rental **depends heavily on its reviews**. Highly rated homes tend to rank higher in search, get booked more often and command higher rates. According to AirDNA, a US short-term rental data firm, entire homes in Airbnb's top 5% and 10% earn **13 to 14% more revenue** per available night than non-Guest Favorite homes in the same city.",
+      "Revenue from a vacation rental **depends heavily on its reviews**. Highly rated homes tend to rank higher in search, get booked more often and command higher rates. According to AirROI, a US short-term rental data firm, listings that hold both the Guest Favorite and Superhost badges earned **44% more revenue** over a year than comparable nearby listings with neither. Every one of our properties is a Guest Favorite, and our host is a Superhost.",
+    feeTableNote: ["Illustration for a property that currently has neither badge"],
     feeColOther: `Another company (${feeExample.otherRatePercent}% fee)`,
     feeColOurs: `Us (${feeExample.ourRatePercent}% fee)`,
     feeRowRevenue: "Monthly revenue",
     feeRowFee: "Management fee",
     feeRowKeep: "What you keep",
-    feeUplift: "(if revenue rises 10%)",
+    feeUplift: `(if revenue rises ${feeExample.upliftPercent}%)`,
     feeMoney: (amount: number) => `¥${yen(amount)}`,
+    feeDiff: `Difference in what you keep: **¥${yen(feeExample.diffMonthly)} a month** (about ${yearlyEn} a year)`,
     feePunch: ["A revenue increase of **6 to 7%**", "covers the difference in fees."],
-    feeNotes: ["This is an illustration, not a guarantee of higher revenue.", "Source: AirDNA"],
+    feeNotes: ["This is an illustration. The data shows a trend and is not a guarantee of higher revenue.", "Source: AirROI, October 2026"],
 
     leadsLink: "See our operations team",
     leadsHref: "/en/operations",
@@ -441,7 +464,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
   /* 比較表の金額の大きさ。英語は桁が多い（¥440,000）ので、スマホでは一段小さくして枠に収める。 */
   const feeSize =
     lang === "ja"
-      ? { other: "text-base sm:text-lg", ours: "text-lg sm:text-xl", keepOther: "text-xl sm:text-2xl", keepOurs: "text-[1.7rem] sm:text-4xl" }
+      ? { other: "text-base sm:text-lg", ours: "text-lg sm:text-xl", keepOther: "text-xl sm:text-2xl", keepOurs: "text-[length:clamp(1.2rem,6.2vw,1.7rem)] sm:text-4xl whitespace-nowrap" }
       : { other: "text-sm sm:text-lg", ours: "text-base sm:text-xl", keepOther: "text-base sm:text-2xl", keepOurs: "text-[length:clamp(1.05rem,5.6vw,1.7rem)] sm:text-4xl" };
 
   return (
@@ -639,7 +662,15 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
             {rich(t.feeBody, "text-navy-800 font-bold")}
           </p>
 
-          <table className="mt-12 w-full table-fixed border-collapse font-sans">
+          <p className="mt-12 text-xs sm:text-[13px] text-gray-500 font-sans leading-relaxed text-center text-balance">
+            {/* 折り返すときは切れ目で改行する（「スーパーホスト」の途中で折り返さない） */}
+            {t.feeTableNote.map((part) => (
+              <span key={part} className="inline-block">
+                {part}
+              </span>
+            ))}
+          </p>
+          <table className="mt-3 w-full table-fixed border-collapse font-sans">
             <thead>
               <tr>
                 <td className="w-[30%] sm:w-[32%]" />
@@ -685,7 +716,15 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
             </tbody>
           </table>
 
-          <p style={serif} className="mt-12 text-navy-800 text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-center leading-relaxed text-balance">
+          {/* 手残りの差（表のすぐ下で大きく強調。金額は OWNER_FEE_EXAMPLE から自動計算） */}
+          <p
+            style={serif}
+            className="mt-5 border-y-2 border-gold-500 bg-cream-50 px-4 py-6 sm:py-7 text-navy-800 text-base sm:text-2xl font-bold text-center leading-relaxed text-balance"
+          >
+            {rich(t.feeDiff, "inline-block text-gold-600 text-[1.5em] leading-tight mx-1")}
+          </p>
+
+          <p style={serif} className="mt-10 text-navy-800 text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-center leading-relaxed text-balance">
             {/* 折り返すときは2つのまとまりの間で改行する（語句の途中で折り返さない） */}
             {t.feePunch.map((part, i) => (
               <span key={part}>
