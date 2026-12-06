@@ -23,3 +23,9 @@ export const AIRBNB_STATS = {
   reviews: "2,100",
   rating: "4.97",
 };
+
+/**
+ * Airbnb が公表している「ゲストチョイス全体の平均評価」。当社の数字ではない。
+ * Airbnb の公表値が変わったら、ここを直す。
+ */
+export const AIRBNB_GUEST_FAVORITE_AVERAGE = "4.92";

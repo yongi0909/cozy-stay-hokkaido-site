@@ -3,7 +3,7 @@
  * 数字を変えるときは、このファイルだけ直せば日本語・英語の両ページに反映されます。
  */
 
-import { AIRBNB_STATS, FACILITY_COUNTS } from "@/data/stats";
+import { AIRBNB_GUEST_FAVORITE_AVERAGE, AIRBNB_STATS, FACILITY_COUNTS } from "@/data/stats";
 
 export type OwnerArea = "sapporo" | "asahikawa" | "miyako";
 
@@ -29,6 +29,8 @@ export const OWNER_STATS = {
   entrustedFacilities: FACILITY_COUNTS.entrusted,
   reviews: AIRBNB_STATS.reviews,
   rating: AIRBNB_STATS.rating,
+  /** ゲストチョイス全体の平均評価（Airbnbの公表値） */
+  guestFavoriteAverage: AIRBNB_GUEST_FAVORITE_AVERAGE,
   asOf: { ja: "2026年12月", en: "December 2026" },
 };
 
@@ -152,6 +154,20 @@ export const OWNER_PRICING = {
   switchInitialYen: 0,
   launchInitialYen: 500000,
   cleaningOnlyFromYen: 6500,
+};
+
+/**
+ * 「手数料の安さより、手残りで選んでください」の比較表（試算）。金額は円。
+ * 当社の手数料率は上の OWNER_PRICING.managementRatePercent を使い、手数料と手残りは自動で計算される。
+ * ここの数字や当社の手数料率を変えたら、ページ側の文章（「1割増の場合」「6〜7%上がれば」）も合わせて直すこと。
+ */
+export const OWNER_FEE_EXAMPLE = {
+  /** 比較する他社の手数料率（%） */
+  otherRatePercent: 15,
+  /** 他社に預けた場合の月の売上 */
+  otherRevenueYen: 500000,
+  /** 当社に預けた場合の月の売上（1割増の場合） */
+  ourRevenueYen: 550000,
 };
 
 /** 住宅宿泊管理業者の登録情報。 */

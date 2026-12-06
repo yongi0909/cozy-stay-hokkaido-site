@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import SectionTitle from "@/components/SectionTitle";
 import OwnerInquiryForm from "@/components/owners/OwnerInquiryForm";
 import {
   FIRST_ROUND_PER_AREA,
@@ -8,6 +7,7 @@ import {
   OWNER_AREA_LEADS,
   OWNER_AREAS,
   OWNER_CEO_PHOTO,
+  OWNER_FEE_EXAMPLE,
   OWNER_PHOTOS,
   OWNER_PRICING,
   OWNER_SHOWCASE,
@@ -18,37 +18,45 @@ import {
 import { AREA_LABEL, type InquiryLang } from "@/lib/ownerInquiry";
 
 const yen = (amount: number) => amount.toLocaleString("en-US");
-const { facilities, ownFacilities, entrustedFacilities, reviews, rating, asOf } = OWNER_STATS;
+const { facilities, reviews, rating, guestFavoriteAverage, asOf } = OWNER_STATS;
 const price = OWNER_PRICING;
 
-/* 文言は日本語・英語をここで並べて管理する。数字は src/data/owners.ts から読む。 */
+/* 比較表（試算）の金額。元の数字は src/data/owners.ts の OWNER_FEE_EXAMPLE と OWNER_PRICING。 */
+const feeExample = (() => {
+  const { otherRatePercent, otherRevenueYen, ourRevenueYen } = OWNER_FEE_EXAMPLE;
+  const otherFee = (otherRevenueYen * otherRatePercent) / 100;
+  const ourFee = (ourRevenueYen * price.managementRatePercent) / 100;
+  return {
+    otherRatePercent,
+    ourRatePercent: price.managementRatePercent,
+    revenue: { other: otherRevenueYen, ours: ourRevenueYen },
+    fee: { other: otherFee, ours: ourFee },
+    keep: { other: otherRevenueYen - otherFee, ours: ourRevenueYen - ourFee },
+  };
+})();
+
+/*
+ * 文言は日本語・英語をここで並べて管理する。数字は src/data/owners.ts から読む。
+ * 文中の **…** で囲んだ語句は、太字で表示される（冒頭の文章・手残りの説明・体制の4項目）。
+ */
 const copy = {
   ja: {
     heroLabel: "FOR OWNERS",
     heroService: "民泊・旅館業の運営代行・清掃代行｜札幌・旭川・宮古島",
-    heroCatch: [
-      `運営${facilities}施設すべてがAirbnbゲストチョイス。`,
-      "その運営を、札幌・旭川・宮古島でお預かりします。",
-    ],
+    heroTitle: ["どうせ預けるなら、", "トップクラスの運営を。"],
+    heroLead: `運営する**${facilities}施設すべてがAirbnbゲストチョイス**。平均評価**${rating}**の運営チームが、あなたの宿をお預かりします。`,
     heroBadge: `第1期募集：各エリア${FIRST_ROUND_PER_AREA}施設`,
     heroCta: "無料で相談する",
     heroSub: "料金の目安を見る",
-    heroStats: [`Airbnb 平均評価 ${rating}`, `レビュー ${reviews}件超`, `全${facilities}施設がゲストチョイス`],
 
-    statsLabel: "TRACK RECORD",
     statsTitle: "運営実績",
     stats: [
-      {
-        value: String(facilities),
-        unit: "施設",
-        label: "運営施設数",
-        note: `自社${ownFacilities}・お預かり${entrustedFacilities}`,
-      },
-      { value: reviews, unit: "件超", label: "Airbnbレビュー件数", note: "実績累計" },
-      { value: rating, unit: "/ 5.00", label: "Airbnb平均評価", note: "ゲスト総合評価" },
+      { value: rating, unit: "", label: "Airbnb平均評価", note: `ゲストチョイス全体の平均${guestFavoriteAverage}を上回る` },
+      { value: reviews, unit: "件超", label: "レビュー", note: "" },
+      { value: `${facilities}/${facilities}`, unit: "", label: "全施設がゲストチョイス", note: "" },
+      { value: "24", unit: "時間", label: "日米2拠点でゲスト対応", note: "" },
     ],
-    statsGuest: `運営する全${facilities}施設が、Airbnbの「ゲストチョイス」に選ばれています。`,
-    statsAsOf: `${asOf.ja}時点`,
+    statsNote: `ゲストチョイス全体の平均評価${guestFavoriteAverage}はAirbnbの公表値。当社の数字は${asOf.ja}時点`,
 
     showcaseLabel: "OUR PROPERTIES",
     showcaseTitle: "運営している宿の一例",
@@ -59,6 +67,20 @@ const copy = {
     showcaseLink: "Airbnbで見る",
     showcasePhotoAlt: (name: string, what: string) => `${name} の${what}`,
     showcaseNote: `評価・レビュー件数は${OWNER_SHOWCASE_AS_OF.ja}時点`,
+
+    feeLabel: "REVENUE",
+    feeTitle: ["手数料の安さより、", "手残りで選んでください"],
+    feeBody:
+      "民泊の売上は、**レビューの評価で大きく変わります**。評価の高い宿は検索で上位に表示され、予約が入りやすく、単価も上げられます。米国の民泊データ会社AirDNAの分析では、Airbnbで評価上位5%・10%に入る一棟貸しは、同じ街のゲストチョイスではない物件より、1部屋あたりの売上が**13〜14%高い**とされています。",
+    feeColOther: `手数料${feeExample.otherRatePercent}%の他社`,
+    feeColOurs: `当社（${feeExample.ourRatePercent}%）`,
+    feeRowRevenue: "月の売上",
+    feeRowFee: "手数料",
+    feeRowKeep: "オーナー様の手残り",
+    feeUplift: "（1割増の場合）",
+    feeMoney: (amount: number) => `${amount / 10000}万円`,
+    feePunch: "売上が**6〜7%**上がれば、手数料の差は取り戻せます。",
+    feeNotes: ["試算です。売上の増加を保証するものではありません。", "出典：AirDNA"],
 
     leadsLink: "運営体制を見る",
     leadsHref: "/unei-taisei",
@@ -84,24 +106,26 @@ const copy = {
     ],
     ceoSignature: "COZY STAY北海道株式会社 代表取締役　西原 龍起",
 
-    reasonsLabel: "WHY US",
-    reasonsTitle: "選ばれる理由",
+    reasonsLabel: "TEAM & SYSTEMS",
+    reasonsTitle: "この品質を支える体制",
+    reasonsDesc:
+      "品質は、人と仕組みで決まります。ゲスト対応と清掃に人をしっかり配置し、日米2拠点で24時間ゲスト対応を回しています。",
     reasons: [
       {
         title: "旅行者の感覚を、運営に",
-        body: "代表自身が、家族で国内外を旅しながら暮らしてきた旅行者です。その目線を運営に生かしています。",
+        body: "代表自身が、**家族で国内外を旅しながら暮らしてきた旅行者**です。その目線を運営に生かしています。",
       },
       {
         title: "各エリアに現地チーム",
-        body: "札幌・旭川・宮古島のそれぞれに拠点と管理チームがあります。予約対応から清掃まで自社で行い、現地できめ細かくサポートします。",
+        body: "札幌・旭川・宮古島の**それぞれに拠点と管理チーム**があります。**予約対応から清掃まで自社で**行い、現地できめ細かくサポートします。",
       },
       {
         title: "時差を生かして、24時間ゲスト対応",
-        body: "ゲスト対応の拠点を、北海道とアメリカ（カリフォルニア）に置いています。日本の深夜はアメリカの日中にあたるため、夜中の問い合わせやトラブルにも、起きているスタッフがその場で対応します。",
+        body: "ゲスト対応の拠点を、**北海道とアメリカ（カリフォルニア）**に置いています。日本の深夜はアメリカの日中にあたるため、夜中の問い合わせやトラブルにも、**起きているスタッフがその場で対応**します。",
       },
       {
         title: "外国人オーナー様には英語で対応",
-        body: "外国人オーナー様とのやり取りは、メール・チャットで英語対応いたします。",
+        body: "外国人オーナー様とのやり取りは、**メール・チャットで英語対応**いたします。",
       },
     ],
 
@@ -185,29 +209,20 @@ const copy = {
   en: {
     heroLabel: "FOR OWNERS",
     heroService: "Vacation Rental Management & Cleaning | Sapporo, Asahikawa, Miyakojima",
-    heroCatch: [
-      `All ${facilities} properties we operate are Airbnb Guest Favorites. `,
-      "We bring the same management to your property in Sapporo, Asahikawa and Miyakojima.",
-    ],
+    heroTitle: ["Your property deserves", "top-tier management."],
+    heroLead: `**Every one of our ${facilities} properties is an Airbnb Guest Favorite.** Our team, with an average rating of **${rating}**, will look after yours.`,
     heroBadge: `First intake: ${FIRST_ROUND_PER_AREA} properties per area`,
     heroCta: "Request a free consultation",
     heroSub: "See pricing",
-    heroStats: [`Airbnb average rating ${rating}`, `${reviews}+ reviews`, `All ${facilities} properties are Guest Favorites`],
 
-    statsLabel: "TRACK RECORD",
     statsTitle: "Track Record",
     stats: [
-      {
-        value: String(facilities),
-        unit: " properties",
-        label: "Properties Operated",
-        note: `${ownFacilities} owned · ${entrustedFacilities} managed for owners`,
-      },
-      { value: reviews, unit: "+", label: "Airbnb Reviews", note: "Cumulative total" },
-      { value: rating, unit: " / 5.00", label: "Average Airbnb Rating", note: "Overall guest score" },
+      { value: rating, unit: "", label: "Airbnb average rating", note: `above the ${guestFavoriteAverage} average across all Guest Favorites` },
+      { value: reviews, unit: "+", label: "Reviews", note: "" },
+      { value: `${facilities}/${facilities}`, unit: "", label: "All properties are Guest Favorites", note: "" },
+      { value: "24/7", unit: "", label: "Guest support from Japan and the US", note: "" },
     ],
-    statsGuest: `All ${facilities} properties we operate hold Airbnb's Guest Favorite badge.`,
-    statsAsOf: `As of ${asOf.en}`,
+    statsNote: `The ${guestFavoriteAverage} average across all Guest Favorites is published by Airbnb. Our figures are as of ${asOf.en}.`,
 
     showcaseLabel: "OUR PROPERTIES",
     showcaseTitle: "A Few of the Properties We Operate",
@@ -218,6 +233,20 @@ const copy = {
     showcaseLink: "View on Airbnb",
     showcasePhotoAlt: (name: string, what: string) => `${name}: ${what.toLowerCase()}`,
     showcaseNote: `Ratings and review counts as of ${OWNER_SHOWCASE_AS_OF.en}.`,
+
+    feeLabel: "REVENUE",
+    feeTitle: ["Judge by what you keep,", "not by the fee"],
+    feeBody:
+      "Revenue from a vacation rental **depends heavily on its reviews**. Highly rated homes rank higher in search, get booked more often and can charge more. According to AirDNA, a US short-term rental data firm, entire homes in Airbnb's top 5% and 10% earn **13 to 14% more revenue** per available night than non-Guest Favorite homes in the same city.",
+    feeColOther: `Another company (${feeExample.otherRatePercent}% fee)`,
+    feeColOurs: `Us (${feeExample.ourRatePercent}% fee)`,
+    feeRowRevenue: "Monthly revenue",
+    feeRowFee: "Management fee",
+    feeRowKeep: "What you keep",
+    feeUplift: "(if revenue rises 10%)",
+    feeMoney: (amount: number) => `¥${yen(amount)}`,
+    feePunch: "A revenue increase of **6 to 7%** covers the difference in fees.",
+    feeNotes: ["This is an illustration, not a guarantee of higher revenue.", "Source: AirDNA"],
 
     leadsLink: "See our operations team",
     leadsHref: "/en/operations",
@@ -243,24 +272,26 @@ const copy = {
     ],
     ceoSignature: "Yongi Nishihara, CEO, COZY STAY HOKKAIDO Co., Ltd.",
 
-    reasonsLabel: "WHY US",
-    reasonsTitle: "Why Owners Choose Us",
+    reasonsLabel: "TEAM & SYSTEMS",
+    reasonsTitle: "How we deliver this quality",
+    reasonsDesc:
+      "Quality comes down to people and systems. We staff guest support and cleaning properly, and run guest support around the clock from Japan and the US.",
     reasons: [
       {
         title: "Run from a traveler's point of view",
-        body: "Our CEO is a traveler too, having lived on the move with family across Japan and abroad. That point of view shapes how we run every property.",
+        body: "Our CEO is **a traveler too, having lived on the move with family** across Japan and abroad. That point of view shapes how we run every property.",
       },
       {
         title: "A local team in every area",
-        body: "Sapporo, Asahikawa and Miyakojima each have their own base and management team. We handle everything in-house, from guest messaging to cleaning, with close support on the ground.",
+        body: "Sapporo, Asahikawa and Miyakojima each have **their own base and management team**. We handle **everything in-house, from guest messaging to cleaning**, with close support on the ground.",
       },
       {
         title: "Guest support around the clock, across two time zones",
-        body: "Our guest support runs from two bases, Hokkaido and California. The middle of the night in Japan is daytime in California, so late-night messages and problems are handled on the spot by staff who are awake.",
+        body: "Our guest support runs from two bases, **Hokkaido and California**. The middle of the night in Japan is daytime in California, so late-night messages and problems are **handled on the spot by staff who are awake**.",
       },
       {
         title: "English support for overseas owners",
-        body: "We communicate with international owners in English by email and chat.",
+        body: "We communicate with international owners **in English by email and chat**.",
       },
     ],
 
@@ -345,8 +376,73 @@ const copy = {
 
 const serif = { fontFamily: "var(--font-serif)" };
 
+/* セクションの余白（このページ共通）。 */
+const sectionPad = "py-24 lg:py-32 px-5 sm:px-8 lg:px-10";
+
+/** 文中の **…** で囲んだ語句を太字にする。 */
+function rich(text: string, strongClass: string) {
+  return text.split("**").map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className={strongClass}>
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
+/**
+ * セクションの見出し（このページ用。サイト共通の SectionTitle より大きい）。
+ * title を2つに分けて渡すと、1行に収まらないときにその切れ目で改行する（語句の途中で折り返さない）。
+ */
+function Heading({
+  label,
+  title,
+  description,
+  centered,
+  spaced,
+}: {
+  label: string;
+  title: string | string[];
+  description?: string;
+  centered?: boolean;
+  /** 分けた title の間に空白を入れる（英語用） */
+  spaced?: boolean;
+}) {
+  return (
+    <div className={centered ? "text-center" : ""}>
+      <p className="text-gold-500 text-xs tracking-[0.35em] uppercase font-sans mb-3">{label}</p>
+      <h2
+        style={serif}
+        className="text-navy-800 text-[length:clamp(1.35rem,6.6vw,1.7rem)] sm:text-3xl lg:text-[2.5rem] font-bold tracking-wide leading-snug text-balance"
+      >
+        {typeof title === "string"
+          ? title
+          : title.map((part, i) => (
+              <span key={part}>
+                {i > 0 && spaced && " "}
+                <span className="inline-block">{part}</span>
+              </span>
+            ))}
+      </h2>
+      <div className={`mt-5 w-12 h-0.5 bg-gold-500 ${centered ? "mx-auto" : ""}`} />
+      {description && (
+        <p className={`mt-6 text-gray-600 text-[15px] sm:text-base leading-loose font-sans max-w-3xl ${centered ? "mx-auto" : ""}`}>
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function OwnersPage({ lang }: { lang: InquiryLang }) {
   const t = copy[lang];
+  /* 比較表の金額の大きさ。英語は桁が多い（¥440,000）ので、スマホでは一段小さくして枠に収める。 */
+  const feeSize =
+    lang === "ja"
+      ? { other: "text-base sm:text-lg", ours: "text-lg sm:text-xl", keepOther: "text-xl sm:text-2xl", keepOurs: "text-[1.7rem] sm:text-4xl" }
+      : { other: "text-sm sm:text-lg", ours: "text-base sm:text-xl", keepOther: "text-base sm:text-2xl", keepOurs: "text-[length:clamp(1.05rem,5.6vw,1.7rem)] sm:text-4xl" };
 
   return (
     <>
@@ -356,19 +452,24 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           <p className="text-gold-400 text-xs tracking-[0.35em] uppercase font-sans mb-3">
             {t.heroLabel}
           </p>
-          <h1 className="text-white/90 text-sm sm:text-base font-medium font-sans tracking-wide leading-relaxed">
+          {/* 検索対策のため、サービス名と地名の入った一行を h1 のまま小さなラベルとして残している */}
+          <h1 className="text-white/75 text-xs sm:text-sm font-medium font-sans tracking-wide leading-relaxed">
             {t.heroService}
           </h1>
+          {/* 大見出し：折り返すときは読点の位置（英語は2つのまとまりの間）で改行する */}
           <p
             style={serif}
-            className="mt-5 text-white text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide leading-snug sm:leading-snug lg:leading-snug text-balance"
+            className="mt-6 text-white text-[length:clamp(1.4rem,7.2vw,1.875rem)] sm:text-4xl lg:text-5xl font-bold tracking-wide leading-snug"
           >
-            {/* 1文ごとに改行し、折り返すときは行の長さをそろえる（1文字だけ次の行に落ちるのを防ぐ） */}
-            <span className="sm:block sm:text-balance">{t.heroCatch[0]}</span>
-            <span className="sm:block sm:text-balance">{t.heroCatch[1]}</span>
+            <span className="inline-block">{t.heroTitle[0]}</span>
+            {lang === "en" && " "}
+            <span className="inline-block text-gold-300">{t.heroTitle[1]}</span>
           </p>
-          <div className="mt-6 w-12 h-px bg-gold-400" />
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-5">
+          <div className="mt-6 w-12 h-0.5 bg-gold-400" />
+          <p className="mt-6 max-w-3xl text-white/80 text-[15px] sm:text-lg leading-loose font-sans">
+            {rich(t.heroLead, "text-white font-bold")}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
             <p className="inline-block border border-gold-400 text-gold-300 text-sm font-medium font-sans tracking-wider px-4 py-2">
               {t.heroBadge}
             </p>
@@ -392,8 +493,8 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-12 lg:pb-16">
-          <div className="relative">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-14 lg:pb-20">
+          <div>
             {/*
               スマホ：横にスワイプ（自動では切り替えない）。次の写真が少しのぞく幅にして、続きがあると分かるようにしている。
               PC（md 以上）：左半分に大きい1枚、右半分に 2×2 の4枚。どの枠もほぼ 3:2 なので、3:2 の写真はほとんど切り抜かれない。
@@ -421,69 +522,51 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 </div>
               ))}
             </div>
-            {/*
-              実績の帯（数字は src/data/stats.ts）。
-              1280px以上：1行で収まるので、写真の左下に重ねる（半透明の背景つき）。
-              それより狭い幅：写真には重ねず、写真のすぐ下に出す。640px以上は横並び、スマホは縦に3行。
-            */}
-            <div className="mt-4 text-white xl:mt-0 xl:pointer-events-none xl:absolute xl:left-4 xl:bottom-4 xl:bg-navy-900/80 xl:backdrop-blur-sm xl:rounded-md xl:px-4 xl:py-2.5">
-              <ul className="flex flex-col gap-y-1 sm:flex-row sm:items-center text-[13px] sm:text-xs font-medium font-sans tracking-wide leading-relaxed">
-                {t.heroStats.map((item, i) => (
-                  <li key={item} className="flex items-center">
-                    <span aria-hidden="true" className="sm:hidden mr-2 w-1 h-1 rounded-full bg-gold-400 flex-shrink-0" />
-                    {i > 0 && (
-                      <span aria-hidden="true" className="hidden sm:inline mx-2.5 text-white/50">
-                        {lang === "ja" ? "／" : "/"}
-                      </span>
-                    )}
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </div>
 
-      {/* ── Track record ── */}
-      <section className="bg-navy-800 py-14 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <p className="text-gold-400 text-xs tracking-[0.4em] uppercase font-sans text-center mb-3">
-            {t.statsLabel}
-          </p>
-          <h2 style={serif} className="text-white text-2xl lg:text-3xl font-semibold tracking-wide text-center mb-8">
-            {t.statsTitle}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            {t.stats.map((stat) => (
-              <div key={stat.label} className="py-8 sm:py-6 px-6 text-center">
-                <div className="flex items-end justify-center gap-1">
-                  <span style={serif} className="text-white text-4xl lg:text-5xl font-semibold tracking-tight">
-                    {stat.value}
+      {/* ── 大きな数字の帯（数字は src/data/stats.ts。PCは横に4つ、スマホは2×2） ── */}
+      <section className="bg-navy-800 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 lg:py-24">
+          <h2 className="sr-only">{t.statsTitle}</h2>
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-12">
+            {t.stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`flex flex-col-reverse justify-end px-2 sm:px-6 text-center border-white/15 ${
+                  i % 2 === 1 ? "border-l" : ""
+                } ${i > 0 ? "lg:border-l" : ""}`}
+              >
+                <dt className="mt-4 font-sans">
+                  <span className="block text-white text-[13px] sm:text-base font-medium tracking-wide leading-relaxed text-balance">
+                    {stat.label}
                   </span>
-                  <span className="text-white/70 text-lg font-sans pb-1">{stat.unit}</span>
-                </div>
-                <p className="text-gold-400 text-sm font-medium mt-2 mb-1 font-sans tracking-wide">
-                  {stat.label}
-                </p>
-                <p className="text-white/50 text-xs font-sans">{stat.note}</p>
+                  {stat.note && (
+                    <span className="block mt-1.5 text-white/60 text-[11px] sm:text-xs leading-relaxed text-balance">
+                      {stat.note}
+                    </span>
+                  )}
+                </dt>
+                <dd style={serif} className="text-gold-400 font-bold leading-none whitespace-nowrap">
+                  <span className="text-[length:clamp(2rem,10.5vw,2.6rem)] sm:text-6xl lg:text-5xl xl:text-7xl tracking-tight">{stat.value}</span>
+                  {stat.unit && <span className="ml-1 text-sm sm:text-2xl lg:text-xl xl:text-2xl">{stat.unit}</span>}
+                </dd>
               </div>
             ))}
-          </div>
-          <div className="mt-8 border border-gold-500/50 px-5 py-5 text-center">
-            <p style={serif} className="text-white text-base sm:text-lg font-semibold leading-relaxed">
-              {t.statsGuest}
-            </p>
-            <p className="text-white/50 text-xs font-sans mt-2">{t.statsAsOf}</p>
-          </div>
+          </dl>
+          <p className="mt-12 lg:mt-16 text-white/50 text-[11px] sm:text-xs text-center font-sans leading-relaxed">
+            {lang === "ja" ? "※" : "* "}
+            {t.statsNote}
+          </p>
         </div>
       </section>
 
       {/* ── 運営している宿の一例（内容は src/data/owners.ts の OWNER_SHOWCASE） ── */}
-      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+      <section className={`bg-cream-50 ${sectionPad}`}>
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.showcaseLabel} title={t.showcaseTitle} />
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <Heading label={t.showcaseLabel} title={t.showcaseTitle} />
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
             {OWNER_SHOWCASE.map((item) => (
               <div key={item.name} className="bg-white border border-cream-200 overflow-hidden flex flex-col">
                 <div className="relative aspect-[3/2]">
@@ -547,12 +630,80 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
         </div>
       </section>
 
-      {/* ── Reasons ── */}
-      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
+      {/* ── 手数料より手残り（試算の数字は src/data/owners.ts の OWNER_FEE_EXAMPLE。試算と出典の注記は消さないこと） ── */}
+      <section className={`bg-white ${sectionPad} border-t border-cream-200`}>
+        <div className="max-w-3xl mx-auto">
+          <Heading label={t.feeLabel} title={t.feeTitle} centered spaced={lang === "en"} />
+          <p className="mt-10 text-gray-600 text-[15px] sm:text-base leading-loose font-sans">
+            {rich(t.feeBody, "text-navy-800 font-bold")}
+          </p>
+
+          <table className="mt-12 w-full table-fixed border-collapse font-sans">
+            <thead>
+              <tr>
+                <td className="w-[30%] sm:w-[32%]" />
+                <th scope="col" className="px-2 py-4 align-middle bg-cream-50 border border-cream-200 text-gray-500 text-xs sm:text-sm font-medium leading-snug">
+                  {t.feeColOther}
+                </th>
+                <th scope="col" className="px-2 py-4 align-middle bg-navy-800 border-t-4 border-gold-500 text-white text-sm sm:text-lg font-bold leading-snug">
+                  {t.feeColOurs}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { label: t.feeRowRevenue, ...feeExample.revenue, uplift: true },
+                { label: t.feeRowFee, ...feeExample.fee, uplift: false },
+              ].map((row) => (
+                <tr key={row.label}>
+                  <th scope="row" className="pr-2 py-5 text-left text-navy-800 text-[13px] sm:text-sm font-medium border-b border-cream-200">
+                    {row.label}
+                  </th>
+                  <td className={`px-1 sm:px-2 py-5 text-center bg-cream-50 border border-cream-200 text-gray-600 ${feeSize.other}`}>
+                    {t.feeMoney(row.other)}
+                  </td>
+                  <td className={`px-1 sm:px-2 py-5 text-center bg-navy-800 border-t border-white/15 text-white font-bold ${feeSize.ours}`}>
+                    {t.feeMoney(row.ours)}
+                    {row.uplift && (
+                      <span className="block mt-1 text-white/70 text-[11px] sm:text-xs font-normal">{t.feeUplift}</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row" className="pr-2 py-6 text-left text-navy-800 text-sm sm:text-base font-bold">
+                  {t.feeRowKeep}
+                </th>
+                <td style={serif} className={`px-1 sm:px-2 py-6 text-center bg-cream-50 border border-cream-200 text-navy-800 font-semibold ${feeSize.keepOther}`}>
+                  {t.feeMoney(feeExample.keep.other)}
+                </td>
+                <td style={serif} className={`px-1 sm:px-2 py-6 text-center bg-navy-800 border-t border-white/15 text-gold-300 font-bold ${feeSize.keepOurs}`}>
+                  {t.feeMoney(feeExample.keep.ours)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p style={serif} className="mt-12 text-navy-800 text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-center leading-relaxed text-balance">
+            {rich(t.feePunch, "text-gold-600 text-[1.25em]")}
+          </p>
+          <ul className="mt-6 space-y-1 text-xs text-gray-500 text-center font-sans leading-relaxed">
+            {t.feeNotes.map((note) => (
+              <li key={note}>
+                {lang === "ja" ? "※" : "* "}
+                {note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── この品質を支える体制（元「選ばれる理由」） ── */}
+      <section className={`bg-cream-50 ${sectionPad} border-y border-cream-200`}>
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.reasonsLabel} title={t.reasonsTitle} />
+          <Heading label={t.reasonsLabel} title={t.reasonsTitle} description={t.reasonsDesc} />
           {/* 4項目：PCは2列×2段、スマホは縦1列 */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {t.reasons.map((reason, i) => (
               <div key={reason.title} className="bg-white border border-cream-200 overflow-hidden">
                 {/* 写真：OWNER_PHOTOS.reasons（項目と同じ順番） */}
@@ -565,14 +716,16 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                     sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 500px"
                   />
                 </div>
-                <div className="p-6">
-                  <p style={serif} className="text-gold-500 text-xs font-semibold tracking-widest mb-2">
+                <div className="p-6 sm:p-7">
+                  <p style={serif} className="text-gold-500 text-sm font-bold tracking-widest mb-2">
                     {String(i + 1).padStart(2, "0")}
                   </p>
-                  <h3 style={serif} className="text-navy-800 text-base font-semibold mb-3 leading-snug">
+                  <h3 style={serif} className="text-navy-800 text-lg font-bold mb-3 leading-snug">
                     {reason.title}
                   </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed font-sans">{reason.body}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed font-sans">
+                    {rich(reason.body, "text-navy-800 font-bold")}
+                  </p>
                   {i === 1 && (
                     <>
                       <dl className="mt-4 pt-4 border-t border-cream-200 space-y-1.5 text-xs font-sans">
@@ -607,7 +760,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── 代表紹介（写真は src/data/owners.ts の OWNER_CEO_PHOTO） ── */}
-      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+      <section className={`bg-white ${sectionPad}`}>
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 relative isolate lg:sticky lg:top-28">
             <div className="relative aspect-[3/2] overflow-hidden">
@@ -622,14 +775,14 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
             <div className="hidden lg:block absolute -bottom-3 -left-3 w-full h-full border border-gold-400 -z-10" />
           </div>
           <div className="lg:col-span-7">
-            {/* 見出しは読点の位置で改行する（SectionTitle と同じ体裁） */}
-            <p className="text-gold-500 text-xs tracking-[0.35em] uppercase font-sans mb-2">{t.ceoLabel}</p>
-            <h2 style={serif} className="text-navy-800 text-2xl lg:text-3xl font-semibold tracking-wide leading-snug lg:leading-snug">
+            {/* 見出しは読点の位置で改行する（ほかのセクションの見出しと同じ体裁） */}
+            <p className="text-gold-500 text-xs tracking-[0.35em] uppercase font-sans mb-3">{t.ceoLabel}</p>
+            <h2 style={serif} className="text-navy-800 text-[length:clamp(1.35rem,6.6vw,1.7rem)] sm:text-3xl lg:text-4xl font-bold tracking-wide leading-snug">
               {t.ceoTitle[0]}
               <br />
               {t.ceoTitle[1]}
             </h2>
-            <div className="mt-4 w-10 h-px bg-gold-500" />
+            <div className="mt-5 w-12 h-0.5 bg-gold-500" />
             <div className="mt-8 space-y-5 text-sm text-gray-600 leading-loose font-sans">
               {t.ceoBody.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -651,10 +804,10 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Pricing ── */}
-      <section id="pricing" className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200 scroll-mt-16 lg:scroll-mt-20">
+      <section id="pricing" className={`bg-cream-50 ${sectionPad} border-y border-cream-200 scroll-mt-16 lg:scroll-mt-20`}>
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.pricingLabel} title={t.pricingTitle} description={t.pricingNote} />
-          <dl className="mt-10 border-t border-cream-200">
+          <Heading label={t.pricingLabel} title={t.pricingTitle} description={t.pricingNote} />
+          <dl className="mt-12 border-t border-cream-200">
             {t.pricing.map((row) => (
               <div
                 key={row.item}
@@ -679,10 +832,10 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Slots ── */}
-      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+      <section className={`bg-white ${sectionPad}`}>
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.slotsLabel} title={t.slotsTitle} description={t.slotsDesc} />
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <Heading label={t.slotsLabel} title={t.slotsTitle} description={t.slotsDesc} />
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
             {OWNER_AREAS.map((area) => {
               const left = OWNER_SLOTS[area];
               return (
@@ -720,11 +873,11 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Flow ── */}
-      <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-y border-cream-200">
+      <section className={`bg-cream-50 ${sectionPad} border-y border-cream-200`}>
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.flowLabel} title={t.flowTitle} />
+          <Heading label={t.flowLabel} title={t.flowTitle} />
           {/* 写真：OWNER_PHOTOS.flow */}
-          <div className="relative mt-10 aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
+          <div className="relative mt-12 aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
             <Image
               src={OWNER_PHOTOS.flow.src}
               alt={OWNER_PHOTOS.flow.alt[lang]}
@@ -764,10 +917,10 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="bg-white py-20 px-5 sm:px-8 lg:px-10">
+      <section className={`bg-white ${sectionPad}`}>
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.faqLabel} title={t.faqTitle} />
-          <dl className="mt-10 space-y-4">
+          <Heading label={t.faqLabel} title={t.faqTitle} />
+          <dl className="mt-12 space-y-4">
             {t.faqs.map((faq) => (
               <div key={faq.q} className="bg-white border border-cream-200 p-6">
                 <dt className="flex items-start gap-3">
@@ -791,17 +944,17 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       </section>
 
       {/* ── Inquiry form ── */}
-      <section id="inquiry" className="bg-white py-20 px-5 sm:px-8 lg:px-10 border-t border-cream-200 scroll-mt-16 lg:scroll-mt-20">
+      <section id="inquiry" className={`bg-white ${sectionPad} border-t border-cream-200 scroll-mt-16 lg:scroll-mt-20`}>
         <div className="max-w-3xl mx-auto">
-          <SectionTitle label={t.formLabel} title={t.formTitle} description={t.formDesc} />
+          <Heading label={t.formLabel} title={t.formTitle} description={t.formDesc} />
           <OwnerInquiryForm lang={lang} />
         </div>
       </section>
 
       {/* ── Company ── */}
-      <section className="bg-cream-50 py-16 px-5 sm:px-8 lg:px-10 border-t border-cream-200">
+      <section className="bg-cream-50 py-20 lg:py-24 px-5 sm:px-8 lg:px-10 border-t border-cream-200">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label={t.companyLabel} title={t.companyTitle} />
+          <Heading label={t.companyLabel} title={t.companyTitle} />
           <dl className="mt-8 border-t border-cream-200">
             {t.company.map((row) => (
               <div
