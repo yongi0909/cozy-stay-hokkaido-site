@@ -1,12 +1,12 @@
 import Image from "next/image";
 import SectionTitle from "@/components/SectionTitle";
 import StaffCard from "@/components/StaffCard";
-
-const MAPS_URL = "https://maps.app.goo.gl/w4qhUGrHxzB1dEPV7";
+import OfficeCards from "@/components/OfficeCards";
 
 const companyInfo = [
   { label: "会社名", value: "COZY STAY北海道株式会社" },
-  { label: "所在地", value: "〒064-0809　北海道札幌市中央区南9条西4丁目3-15-202" },
+  { label: "本社", value: "〒064-0809　北海道札幌市中央区南9条西4丁目3-15-202" },
+  { label: "支店", value: "旭川支店　〒070-8006　北海道旭川市神楽6条7丁目4-2" },
   { label: "電話番号", value: "011-555-3951" },
   { label: "設立", value: "2025年6月23日" },
   { label: "資本金", value: "300万円" },
@@ -139,49 +139,9 @@ export default function GaishaGaiyoPage() {
       {/* Location */}
       <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-t border-cream-200">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label="LOCATION" title="所在地" />
+          <SectionTitle label="OFFICES" title="本社・支店" />
           <div className="mt-10">
-            {/* Address card */}
-            <div className="bg-navy-800/5 border border-cream-200 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-6">
-              <div className="flex-shrink-0 mt-0.5 text-gold-500">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div className="flex-1">
-                <p className="text-navy-800 font-medium text-base font-sans">〒064-0809</p>
-                <p className="text-gray-700 text-sm mt-1 font-sans leading-relaxed">
-                  北海道札幌市中央区南9条西4丁目3-15-202
-                </p>
-                <p className="text-gray-500 text-xs mt-3 font-sans">
-                  地下鉄南北線「中島公園駅」より徒歩約5分
-                </p>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-navy-600 text-xs mt-3 font-sans hover:text-navy-800 transition-colors"
-                >
-                  Google Maps で開く
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            {/* Embedded map — responsive 16:9 wrapper */}
-            <div className="mt-4 border border-cream-200 overflow-hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
-              <iframe
-                src="https://maps.google.com/maps?q=Cozy+Stay+Sapporo+Central+Nakajima&ll=43.0489081,141.3534913&output=embed&hl=ja&z=17"
-                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Cozy Stay Sapporo Central Nakajima"
-              />
-            </div>
+            <OfficeCards lang="ja" />
           </div>
         </div>
       </section>

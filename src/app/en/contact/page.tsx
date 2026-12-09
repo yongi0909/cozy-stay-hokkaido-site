@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
+import { OFFICES } from "@/data/offices";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -133,16 +134,17 @@ export default function EnContactPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
-                  <div>
-                    <p className="text-xs text-gray-400 font-sans mb-0.5 tracking-wide">Address</p>
-                    <p className="text-navy-800 text-sm font-sans leading-relaxed">
-                      3-15-202, Nishi 4-chome,<br />
-                      Minami 9-jo, Chuo-ku,<br />
-                      Sapporo, Hokkaido 064-0809
-                    </p>
-                    <p className="text-gray-400 text-xs font-sans mt-1">
-                      COZY STAY HOKKAIDO Co., Ltd.
-                    </p>
+                  <div className="space-y-3">
+                    {OFFICES.map((o) => (
+                      <div key={o.key}>
+                        <p className="text-xs text-gray-400 font-sans mb-0.5 tracking-wide">{o.label.en}</p>
+                        <p className="text-navy-800 text-sm font-sans leading-relaxed">
+                          {o.addressLinesEn[0]}<br />
+                          {o.addressLinesEn[1]}
+                        </p>
+                      </div>
+                    ))}
+                    <p className="text-gray-400 text-xs font-sans">COZY STAY HOKKAIDO Co., Ltd.</p>
                   </div>
                 </div>
 

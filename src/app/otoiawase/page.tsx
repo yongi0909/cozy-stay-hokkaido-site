@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
+import { OFFICES } from "@/data/offices";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -133,16 +134,18 @@ export default function OtoiawasePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
-                  <div>
-                    <p className="text-xs text-gray-400 font-sans mb-0.5 tracking-wide">所在地</p>
-                    <p className="text-navy-800 text-sm font-sans leading-relaxed">
-                      〒064-0809<br />
-                      北海道札幌市中央区<br />
-                      南9条西4丁目3-15-202
-                    </p>
-                    <p className="text-gray-400 text-xs font-sans mt-1">
-                      COZY STAY北海道株式会社
-                    </p>
+                  <div className="space-y-3">
+                    {OFFICES.map((o) => (
+                      <div key={o.key}>
+                        <p className="text-xs text-gray-400 font-sans mb-0.5 tracking-wide">{o.label.ja}</p>
+                        <p className="text-navy-800 text-sm font-sans leading-relaxed">
+                          〒{o.postal}<br />
+                          {o.addressLinesJa[0]}<br />
+                          {o.addressLinesJa[1]}
+                        </p>
+                      </div>
+                    ))}
+                    <p className="text-gray-400 text-xs font-sans">COZY STAY北海道株式会社</p>
                   </div>
                 </div>
 

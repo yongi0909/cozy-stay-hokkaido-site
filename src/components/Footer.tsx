@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { OFFICES } from "@/data/offices";
 
 const jpNavItems = [
   { href: "/", label: "ホーム" },
@@ -93,16 +94,18 @@ export default function Footer() {
           <div>
             <p className="text-xs tracking-widest text-gold-400 uppercase mb-4">Company Info</p>
             <dl className="flex flex-col gap-2.5 text-sm text-white/70">
-              <div>
-                <dt className="text-white/40 text-xs mb-0.5">{isEnglish ? "Address" : "所在地"}</dt>
-                <dd>
-                  {isEnglish ? (
-                    <>3-15-202, Nishi 4-chome, Minami 9-jo,<br />Chuo-ku, Sapporo, Hokkaido 064-0809</>
-                  ) : (
-                    <>〒064-0809<br />北海道札幌市中央区南9条西4丁目3-15-202</>
-                  )}
-                </dd>
-              </div>
+              {OFFICES.map((o) => (
+                <div key={o.key}>
+                  <dt className="text-white/40 text-xs mb-0.5">{isEnglish ? o.label.en : o.label.ja}</dt>
+                  <dd>
+                    {isEnglish ? (
+                      <>{o.addressLinesEn[0]}<br />{o.addressLinesEn[1]}</>
+                    ) : (
+                      <>〒{o.postal}<br />{o.address.ja}</>
+                    )}
+                  </dd>
+                </div>
+              ))}
               <div>
                 <dt className="text-white/40 text-xs mb-0.5">{isEnglish ? "CEO" : "代表"}</dt>
                 <dd>{isEnglish ? "Yongi Nishihara" : "西原 龍起"}</dd>

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import SectionTitle from "@/components/SectionTitle";
 import StaffCard from "@/components/StaffCard";
-
-const MAPS_URL = "https://maps.app.goo.gl/w4qhUGrHxzB1dEPV7";
+import OfficeCards from "@/components/OfficeCards";
 
 const companyInfo = [
   { label: "Company Name", value: "COZY STAY HOKKAIDO Co., Ltd." },
-  { label: "Address", value: "3-15-202 Minami 9-jo Nishi 4-chome, Chuo-ku, Sapporo, Hokkaido 064-0809, Japan" },
+  { label: "Head Office", value: "3-15-202 Minami 9-jo Nishi 4-chome, Chuo-ku, Sapporo, Hokkaido 064-0809, Japan" },
+  { label: "Branch", value: "Asahikawa Branch: 4-2 Kagura 6-jo 7-chome, Asahikawa, Hokkaido 070-8006, Japan" },
   { label: "Phone", value: "011-555-3951" },
   { label: "Established", value: "June 23, 2025" },
   { label: "Capital", value: "JPY 3,000,000" },
@@ -137,49 +137,9 @@ export default function EnCompanyPage() {
       {/* Location */}
       <section className="bg-cream-50 py-20 px-5 sm:px-8 lg:px-10 border-t border-cream-200">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle label="LOCATION" title="Location" />
+          <SectionTitle label="OFFICES" title="Offices" />
           <div className="mt-10">
-            {/* Address card */}
-            <div className="bg-navy-800/5 border border-cream-200 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-6">
-              <div className="flex-shrink-0 mt-0.5 text-gold-500">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div className="flex-1">
-                <p className="text-navy-800 font-medium text-base font-sans">Postal Code: 064-0809</p>
-                <p className="text-gray-700 text-sm mt-1 font-sans leading-relaxed">
-                  3-15-202, Nishi 4-chome, Minami 9-jo, Chuo-ku, Sapporo, Hokkaido, Japan
-                </p>
-                <p className="text-gray-500 text-xs mt-3 font-sans">
-                  Approx. 5-minute walk from Nakajima Koen Station (Subway Namboku Line)
-                </p>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-navy-600 text-xs mt-3 font-sans hover:text-navy-800 transition-colors"
-                >
-                  Open in Google Maps
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            {/* Embedded map */}
-            <div className="mt-4 border border-cream-200 overflow-hidden relative w-full" style={{ paddingBottom: "56.25%" }}>
-              <iframe
-                src="https://maps.google.com/maps?q=Cozy+Stay+Sapporo+Central+Nakajima&ll=43.0489081,141.3534913&output=embed&hl=en&z=17"
-                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Cozy Stay Sapporo Central Nakajima"
-              />
-            </div>
+            <OfficeCards lang="en" />
           </div>
         </div>
       </section>
