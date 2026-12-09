@@ -94,7 +94,7 @@ export default function EnHomePage() {
                   Under our philosophy of creating a place guests want to return to, we consistently operate and manage accommodation facilities across Hokkaido—handling everything from reservation management and guest support to housekeeping, all with our own dedicated staff.
                 </p>
                 <p>
-                  Since its establishment in 2025, COZY STAY HOKKAIDO has built a strong operational track record backed by more than 2,100 highly rated Airbnb reviews, and currently operates 29 properties in the Sapporo and Asahikawa areas.
+                  Since its establishment in 2025, COZY STAY HOKKAIDO has built a strong operational track record backed by more than 2,200 highly rated Airbnb reviews, and currently operates 29 properties in the Sapporo and Asahikawa areas.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
