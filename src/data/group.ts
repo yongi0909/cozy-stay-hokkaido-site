@@ -65,10 +65,8 @@ export const GROUP_ITEMS: GroupItem[] = [
       ja: "スリランカの専用車チャーター（West Field Global, Inc. の事業）",
       en: "Private car charters in Sri Lanka (a West Field Global, Inc. business)",
     },
-    url: { ja: "https://srilankataxiservice.com/", en: "https://srilankataxiservice.com/" },
+    url: { ja: "https://srilankataxiservice.com/", en: "https://srilankataxiservice.com/en/" },
     logo: { src: "/images/group/srilanka-taxi-logo.svg", width: 1401, height: 358, shape: "wide" },
-    // 新しいサイトができるまでリンクにしない（オーナーの指示 2026-12-09）。できたらこの行を消す。
-    comingSoon: true,
   },
   {
     key: "booking",
