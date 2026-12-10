@@ -14,6 +14,7 @@ import {
   OWNER_SHOWCASE_AS_OF,
   OWNER_SLOTS,
   OWNER_STATS,
+  MIYAKO_REFERRAL,
 } from "@/data/owners";
 import { AREA_LABEL, type InquiryLang } from "@/lib/ownerInquiry";
 
@@ -61,7 +62,7 @@ const yearlyEn =
 const copy = {
   ja: {
     heroLabel: "FOR OWNERS",
-    heroService: "民泊・旅館業の運営代行・清掃代行｜札幌・旭川・宮古島",
+    heroService: "民泊・旅館業の運営代行・清掃代行｜札幌・旭川",
     heroTitle: ["どうせ預けるなら、", "トップクラスの運営を。"],
     heroLead: `運営する**${facilities}施設すべてがAirbnbゲストチョイス**。平均評価**${rating}**の運営チームが、あなたの宿をお預かりします。`,
     heroBadge: `第1期募集：各エリア${FIRST_ROUND_PER_AREA}施設`,
@@ -86,6 +87,7 @@ const copy = {
     showcaseLink: "Airbnbで見る",
     showcasePhotoAlt: (name: string, what: string) => `${name} の${what}`,
     showcaseNote: `評価・レビュー件数は${OWNER_SHOWCASE_AS_OF.ja}時点`,
+    showcaseByNishihara: "グループ会社 西原商事株式会社の宿",
 
     feeLabel: "REVENUE",
     feeTitle: ["手数料の安さより、", "手残りで選んでください"],
@@ -114,7 +116,7 @@ const copy = {
       "それからは家族と一緒に、国内外を転々としながら暮らしてきました。シンガポール、スリランカ、クアラルンプール、チェンマイ、バリ、ロンボク、ハワイ、カリフォルニア、そして宮古島と北海道。子ども連れで暮らすように旅をするなかで、宿のありがたさも、困るところも、身にしみて知りました。",
       "清潔さ、わかりやすい案内、困ったときの返事の速さ。旅人として「こうだったらうれしい」と感じたことを、ひとつずつ自分たちの宿に生かしています。",
       `2022年に始めた宿は、いま${facilities}施設になり、すべてがAirbnbのゲストチョイスに選ばれています。`,
-      "運営を支えているのは、各エリアの現地チームです。札幌・旭川・宮古島のそれぞれに拠点と管理体制があり、清掃からゲスト対応、急なトラブルまで、現地のスタッフがきめ細かく対応しています。",
+      "運営を支えているのは、各エリアの現地チームです。札幌・旭川のそれぞれに拠点と管理体制があり、清掃からゲスト対応、急なトラブルまで、現地のスタッフがきめ細かく対応しています。",
       "オーナー様の物件も、自分たちの宿と同じ基準で、同じチームが運営します。",
     ],
     ceoCareerTitle: "略歴",
@@ -138,7 +140,7 @@ const copy = {
       },
       {
         title: "各エリアに現地チーム",
-        body: "札幌・旭川・宮古島の**それぞれに拠点と管理チーム**があります。**予約対応から清掃まで自社で**行い、現地できめ細かくサポートします。",
+        body: "札幌・旭川の**それぞれに拠点と管理チーム**があります。**予約対応から清掃まで自社で**行い、現地できめ細かくサポートします。",
       },
       {
         title: "時差を生かして、24時間ゲスト対応",
@@ -152,7 +154,7 @@ const copy = {
 
     pricingLabel: "PRICING",
     pricingTitle: "料金の目安",
-    pricingNote: "表示はすべて税別です。詳細は、お問い合わせ後に料金表をお送りします。",
+    pricingNote: "札幌・旭川エリアの料金です。表示はすべて税別です。詳細は、お問い合わせ後に料金表をお送りします。",
     pricing: [
       { item: "運営代行", value: `ゲスト総支払額の${price.managementRatePercent}%`, note: "" },
       { item: "清掃", value: `1回 ${yen(price.cleaningFromYen)}円〜`, note: "間取り・広さによります" },
@@ -207,6 +209,8 @@ const copy = {
       {
         q: "宮古島の物件はどこが担当しますか。",
         a: "グループ会社の西原商事株式会社が担当します。",
+        /** 答えの後ろに、西原商事株式会社の宮古島の運営代行のページへのリンクを付ける */
+        miyakoReferral: true,
       },
     ],
 
@@ -229,7 +233,7 @@ const copy = {
 
   en: {
     heroLabel: "FOR OWNERS",
-    heroService: "Vacation Rental Management & Cleaning | Sapporo, Asahikawa, Miyakojima",
+    heroService: "Vacation Rental Management & Cleaning | Sapporo, Asahikawa",
     heroTitle: ["Your property deserves", "top-tier management."],
     heroLead: `**Every one of our ${facilities} properties is an Airbnb Guest Favorite.** Our team, with an average rating of **${rating}**, will look after yours.`,
     heroBadge: `First intake: ${FIRST_ROUND_PER_AREA} properties per area`,
@@ -254,6 +258,7 @@ const copy = {
     showcaseLink: "View on Airbnb",
     showcasePhotoAlt: (name: string, what: string) => `${name}: ${what.toLowerCase()}`,
     showcaseNote: `Ratings and review counts as of ${OWNER_SHOWCASE_AS_OF.en}.`,
+    showcaseByNishihara: "Operated by our group company, Nishihara Corporation",
 
     feeLabel: "REVENUE",
     feeTitle: ["Judge by what you keep,", "not by the fee"],
@@ -282,7 +287,7 @@ const copy = {
       "Since then, my family and I have lived on the move, in Japan and abroad: Singapore, Sri Lanka, Kuala Lumpur, Chiang Mai, Bali, Lombok, Hawaii, California, and then Miyakojima and Hokkaido. Traveling with our children in a way that felt more like living in each place than visiting it, we learned firsthand how much a good place to stay matters, and where one can fall short.",
       "Cleanliness, clear instructions, a quick reply when something goes wrong. One by one, we have built the things we wished for as travelers into our own properties.",
       `We opened our first property in 2022. Today we operate ${facilities}, and every one of them is an Airbnb Guest Favorite.`,
-      "The local teams in each area are what make this work. Sapporo, Asahikawa and Miyakojima each have their own base and management structure, and local staff take care of everything from cleaning and guest communication to unexpected problems.",
+      "The local teams in each area are what make this work. Sapporo and Asahikawa each have their own base and management structure, and local staff take care of everything from cleaning and guest communication to unexpected problems.",
       "We will run your property to the same standard as our own, with the same team.",
     ],
     ceoCareerTitle: "Background",
@@ -306,7 +311,7 @@ const copy = {
       },
       {
         title: "A local team in every area",
-        body: "Sapporo, Asahikawa and Miyakojima each have **their own base and management team**. We handle **everything in-house, from guest messaging to cleaning**, with close support on the ground.",
+        body: "Sapporo and Asahikawa each have **their own base and management team**. We handle **everything in-house, from guest messaging to cleaning**, with close support on the ground.",
       },
       {
         title: "Guest support around the clock, across two time zones",
@@ -320,7 +325,7 @@ const copy = {
 
     pricingLabel: "PRICING",
     pricingTitle: "Pricing Guide",
-    pricingNote: "All prices exclude tax. We will send the full price list after you contact us.",
+    pricingNote: "Prices for the Sapporo and Asahikawa areas. All prices exclude tax. We will send the full price list after you contact us.",
     pricing: [
       { item: "Full management", value: `${price.managementRatePercent}% of the total amount paid by guests`, note: "" },
       { item: "Cleaning", value: `From ¥${yen(price.cleaningFromYen)} per clean`, note: "Depends on layout and size" },
@@ -375,6 +380,7 @@ const copy = {
       {
         q: "Who handles properties in Miyakojima?",
         a: "Our group company, Nishihara Corporation, is in charge of Miyakojima.",
+        miyakoReferral: true,
       },
     ],
 
@@ -430,6 +436,26 @@ function linkNishihara(text: string, lang: InquiryLang) {
       {part}
     </span>
   ));
+}
+
+/** 「運営している宿の一例」のエリア名。宮古島はグループ会社（西原商事株式会社）の宿で、運営代行のエリアではない。 */
+const SHOWCASE_AREA_LABEL = { ...AREA_LABEL, miyako: { ja: "宮古島", en: "Miyakojima" } };
+
+/** 宮古島の物件の案内（西原商事株式会社の宮古島の運営代行のページへ、新しいタブ）。 */
+function MiyakoReferralLink({ lang }: { lang: InquiryLang }) {
+  return (
+    <a
+      href={MIYAKO_REFERRAL.url[lang]}
+      target="_blank"
+      rel="noopener"
+      className="text-navy-700 underline underline-offset-2 decoration-gold-500/60 hover:text-navy-900 hover:decoration-navy-600"
+    >
+      {MIYAKO_REFERRAL.linkLabel[lang]}
+      {"\u00a0"}
+      <span aria-hidden="true">↗</span>
+      <span className="sr-only">{NISHIHARA[lang].newTab}</span>
+    </a>
+  );
 }
 
 /** 文中の **…** で囲んだ語句を太字にする。 */
@@ -635,12 +661,15 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                 <div className="p-5 flex flex-col flex-1">
                   <p>
                     <span className="inline-block px-2 py-0.5 text-xs font-medium text-navy-700 border border-navy-600 font-sans">
-                      {AREA_LABEL[item.area][lang]}
+                      {SHOWCASE_AREA_LABEL[item.area][lang]}
                     </span>
                   </p>
                   <h3 style={serif} className="mt-3 text-navy-800 text-base font-semibold leading-snug">
                     {item.name}
                   </h3>
+                  {item.operatedBy === "nishihara" && (
+                    <p className="mt-1.5 text-xs text-gray-600 font-sans leading-relaxed">{t.showcaseByNishihara}</p>
+                  )}
                   <p className="mt-2 text-gray-500 text-sm font-sans">
                     {t.showcaseSize(item.sizeSqm, item.capacity)}
                   </p>
@@ -911,7 +940,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
       <section className={`bg-white ${sectionPad}`}>
         <div className="max-w-5xl mx-auto">
           <Heading label={t.slotsLabel} title={t.slotsTitle} description={t.slotsDesc} />
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5">
             {OWNER_AREAS.map((area) => {
               const left = OWNER_SLOTS[area];
               return (
@@ -944,6 +973,13 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
           <p className="mt-6 text-sm text-gray-500 font-sans leading-relaxed">
             {lang === "ja" ? "※ " : "* "}
             {t.slotsNote}
+          </p>
+          <p className="mt-2 text-sm text-gray-500 font-sans leading-relaxed">
+            {lang === "ja" ? "※ " : "* "}
+            {MIYAKO_REFERRAL.text[lang]}
+            {lang === "ja" ? "（" : " ("}
+            <MiyakoReferralLink lang={lang} />
+            {lang === "ja" ? "）" : ")"}
           </p>
         </div>
       </section>
@@ -1011,7 +1047,16 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                   <span style={serif} className="flex-shrink-0 text-navy-500 text-base font-semibold leading-relaxed">
                     A
                   </span>{" "}
-                  <span className="text-gray-600 text-sm leading-relaxed font-sans pt-0.5">{linkNishihara(faq.a, lang)}</span>
+                  <span className="text-gray-600 text-sm leading-relaxed font-sans pt-0.5">
+                    {linkNishihara(faq.a, lang)}
+                    {"miyakoReferral" in faq && faq.miyakoReferral && (
+                      <>
+                        {lang === "ja" ? "" : " See "}
+                        <MiyakoReferralLink lang={lang} />
+                        {lang === "ja" ? "をご覧ください。" : "."}
+                      </>
+                    )}
+                  </span>
                 </dd>
               </div>
             ))}

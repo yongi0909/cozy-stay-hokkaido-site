@@ -21,6 +21,8 @@ export type GroupItem = {
   logo: { src: string; width: number; height: number; shape: GroupLogoShape };
   /** このサイト自身（会社概要では「このサイト」と表示してリンクにしない。フッターでは外す） */
   self?: boolean;
+  /** 新しいサイトの準備中（リンクにせず「準備中」と表示する） */
+  comingSoon?: boolean;
 };
 
 export const GROUP_ITEMS: GroupItem[] = [
@@ -65,6 +67,8 @@ export const GROUP_ITEMS: GroupItem[] = [
     },
     url: { ja: "https://srilankataxiservice.com/", en: "https://srilankataxiservice.com/" },
     logo: { src: "/images/group/srilanka-taxi-logo.svg", width: 1401, height: 358, shape: "wide" },
+    // 新しいサイトができるまでリンクにしない（オーナーの指示 2026-12-09）。できたらこの行を消す。
+    comingSoon: true,
   },
   {
     key: "booking",
@@ -97,6 +101,7 @@ export const GROUP_TEXT = {
     companies: "会社",
     sites: "事業・予約サイト",
     thisSite: "このサイト",
+    comingSoon: "準備中",
     newTab: "（新しいタブで開きます）",
   },
   en: {
@@ -105,6 +110,7 @@ export const GROUP_TEXT = {
     companies: "Companies",
     sites: "Businesses and booking sites",
     thisSite: "This site",
+    comingSoon: "Coming soon",
     newTab: "(opens in a new tab)",
   },
 } as const;

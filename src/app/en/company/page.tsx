@@ -3,6 +3,7 @@ import SectionTitle from "@/components/SectionTitle";
 import StaffCard from "@/components/StaffCard";
 import OfficeCards from "@/components/OfficeCards";
 import GroupLinks from "@/components/GroupLinks";
+import MiyakoGroupNote from "@/components/MiyakoGroupNote";
 
 const companyInfo = [
   { label: "Company Name", value: "COZY STAY HOKKAIDO Co., Ltd." },
@@ -65,14 +66,6 @@ const staff = [
     nameReading: "",
     role: "Head of Cleaning",
     bio: "Handles guest inquiries and check-in coordination in the Sapporo area. Delivers prompt and attentive service to ensure guest peace of mind and satisfaction.",
-    hasPhoto: false,
-    isRepresentative: false,
-  },
-  {
-    name: "Noa Shimozato（下里乃彩）",
-    nameReading: "",
-    role: "Miyakojima Area Manager",
-    bio: "Leads operations in the Miyakojima area.",
     hasPhoto: false,
     isRepresentative: false,
   },
@@ -158,6 +151,8 @@ export default function EnCompanyPage() {
               <StaffCard key={member.name} {...member} />
             ))}
           </div>
+          {/* 宮古島は COZY STAY の拠点ではない（グループ会社の西原商事株式会社が運営） */}
+          <MiyakoGroupNote lang="en" className="mt-6" />
           <p className="mt-8 text-xs text-gray-400 font-sans">
             * Photos of some team members will be added in due course.
           </p>

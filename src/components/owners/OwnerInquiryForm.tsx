@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { OWNER_AREAS } from "@/data/owners";
+import { MIYAKO_REFERRAL, OWNER_AREAS } from "@/data/owners";
 import {
   AREA_LABEL,
   LICENSE_LABEL,
@@ -262,6 +262,21 @@ export default function OwnerInquiryForm({ lang }: { lang: InquiryLang }) {
         </div>
         <p className="sm:col-span-2 -mt-2 text-xs text-gray-400 font-sans leading-relaxed">
           {t.cleaningNote}
+        </p>
+        {/* 宮古島の物件は、グループ会社の西原商事株式会社の受付へ（エリアの選択肢には入れない） */}
+        <p className="sm:col-span-2 -mt-2 text-xs text-gray-500 leading-relaxed">
+          {MIYAKO_REFERRAL.text[lang]}{" "}
+          <a
+            href={MIYAKO_REFERRAL.url[lang]}
+            target="_blank"
+            rel="noopener"
+            className="text-navy-700 underline underline-offset-2 hover:text-navy-900"
+          >
+            {MIYAKO_REFERRAL.linkLabel[lang]}
+            {"\u00a0"}
+            <span aria-hidden="true">↗</span>
+            <span className="sr-only">{lang === "ja" ? "（新しいタブで開きます）" : " (opens in a new tab)"}</span>
+          </a>
         </p>
         {/* Location */}
         <div className="sm:col-span-2">

@@ -3,6 +3,7 @@ import SectionTitle from "@/components/SectionTitle";
 import StaffCard from "@/components/StaffCard";
 import OfficeCards from "@/components/OfficeCards";
 import GroupLinks from "@/components/GroupLinks";
+import MiyakoGroupNote from "@/components/MiyakoGroupNote";
 
 const companyInfo = [
   { label: "会社名", value: "COZY STAY北海道株式会社" },
@@ -65,14 +66,6 @@ const staff = [
     nameReading: "なつほり みかこ",
     role: "清掃統括",
     bio: "札幌エリアのゲスト問い合わせ・チェックイン対応を担当。迅速かつ丁寧な対応で、ゲストの安心と満足を支えています。",
-    hasPhoto: false,
-    isRepresentative: false,
-  },
-  {
-    name: "下里乃彩（Noa Shimozato）",
-    nameReading: "しもざと のあ",
-    role: "宮古島統括",
-    bio: "宮古島エリアの運営を統括します。",
     hasPhoto: false,
     isRepresentative: false,
   },
@@ -160,6 +153,8 @@ export default function GaishaGaiyoPage() {
               <StaffCard key={member.name} {...member} />
             ))}
           </div>
+          {/* 宮古島は COZY STAY の拠点ではない（グループ会社の西原商事株式会社が運営） */}
+          <MiyakoGroupNote lang="ja" className="mt-6" />
           <p className="mt-8 text-xs text-gray-400 font-sans">
             ※ 一部スタッフの写真は順次掲載予定です。
           </p>

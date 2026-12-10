@@ -16,7 +16,8 @@ import {
 const cardLogoClass: Record<GroupLogoShape, string> = {
   wide: "w-[76%] max-w-[340px] h-auto",
   square: "w-auto h-[112px] lg:h-[136px]",
-  tall: "w-auto h-[146px] lg:h-[168px]",
+  // 縦長（The Villa Miyako）は線が細く小さく見えるので、ロゴの枠の高さいっぱいに近く表示する
+  tall: "w-auto h-[162px] lg:h-[182px]",
 };
 
 function GroupCard({ item, lang }: { item: GroupItem; lang: GroupLang }) {
@@ -46,9 +47,9 @@ function GroupCard({ item, lang }: { item: GroupItem; lang: GroupLang }) {
         </p>
         <p className="mt-2 text-gray-600 text-sm leading-relaxed font-sans">{item.desc[lang]}</p>
         <p className="mt-auto pt-4 text-xs font-sans">
-          {item.self ? (
+          {item.self || item.comingSoon ? (
             <span className="inline-block text-gold-600 border border-gold-500/50 px-2 py-0.5 tracking-wide">
-              {t.thisSite}
+              {item.self ? t.thisSite : t.comingSoon}
             </span>
           ) : (
             <span className="text-navy-600 group-hover:text-navy-800 break-all">
@@ -64,7 +65,7 @@ function GroupCard({ item, lang }: { item: GroupItem; lang: GroupLang }) {
 
   const boxClass = "h-full flex flex-col bg-white border border-cream-200";
 
-  if (item.self) {
+  if (item.self || item.comingSoon) {
     return <div className={boxClass}>{body}</div>;
   }
   return (
@@ -114,7 +115,8 @@ export default function GroupLinks({ lang }: { lang: GroupLang }) {
 const badgeLogoClass: Record<GroupLogoShape, string> = {
   wide: "w-auto h-auto max-w-[min(150px,100%)] max-h-7",
   square: "w-auto h-11",
-  tall: "w-auto h-11",
+  // 縦長（The Villa Miyako）は札いっぱいに近く（札 72px・ロゴ 64px）
+  tall: "w-auto h-16",
 };
 
 export function GroupFooterLinks({ lang }: { lang: GroupLang }) {
@@ -125,31 +127,43 @@ export function GroupFooterLinks({ lang }: { lang: GroupLang }) {
     <div className="mt-14 pt-10 border-t border-white/10">
       <p className="text-xs tracking-widest text-gold-400 mb-5">{t.title}</p>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-4">
-        {items.map((item) => (
-          <li key={item.key} className="min-w-0 sm:w-[184px]">
-            <a
-              href={item.url[lang]}
-              target="_blank"
-              rel="noopener"
-              className="group flex flex-col gap-2"
-            >
-              <span className="h-14 bg-white rounded-md flex items-center justify-center px-3 transition-opacity duration-200 group-hover:opacity-90">
-                <Image
-                  src={item.logo.src}
-                  alt=""
-                  width={item.logo.width}
-                  height={item.logo.height}
-                  unoptimized
-                  className={badgeLogoClass[item.logo.shape]}
-                />
-              </span>
-              <span className="text-xs leading-snug text-white/60 group-hover:text-white transition-colors">
-                {item.name[lang]}{"\u00a0"}<span aria-hidden="true">↗</span>
-                <span className="sr-only">{t.newTab}</span>
-              </span>
-            </a>
-          </li>
-        ))}
+        {items.map((item) => {
+          const badge = (
+            <span className="h-[72px] bg-white rounded-md flex items-center justify-center px-3 transition-opacity duration-200 group-hover:opacity-90">
+              <Image
+                src={item.logo.src}
+                alt=""
+                width={item.logo.width}
+                height={item.logo.height}
+                unoptimized
+                className={badgeLogoClass[item.logo.shape]}
+              />
+            </span>
+          );
+          return (
+            <li key={item.key} className="min-w-0 sm:w-[184px]">
+              {item.comingSoon ? (
+                <div className="flex flex-col gap-2">
+                  {badge}
+                  <span className="text-xs leading-snug text-white/60">
+                    {item.name[lang]}{" "}
+                    <span className="inline-block border border-white/30 text-white/70 text-[10px] tracking-wide px-1.5 py-px">
+                      {t.comingSoon}
+                    </span>
+                  </span>
+                </div>
+              ) : (
+                <a href={item.url[lang]} target="_blank" rel="noopener" className="group flex flex-col gap-2">
+                  {badge}
+                  <span className="text-xs leading-snug text-white/60 group-hover:text-white transition-colors">
+                    {item.name[lang]}{"\u00a0"}<span aria-hidden="true">↗</span>
+                    <span className="sr-only">{t.newTab}</span>
+                  </span>
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

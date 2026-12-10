@@ -11,7 +11,6 @@ export type InquiryLang = "ja" | "en";
 export const AREA_LABEL: Record<OwnerArea, { ja: string; en: string }> = {
   sapporo: { ja: "札幌", en: "Sapporo" },
   asahikawa: { ja: "旭川", en: "Asahikawa" },
-  miyako: { ja: "宮古島", en: "Miyakojima" },
 };
 
 export const LICENSE_LABEL = {

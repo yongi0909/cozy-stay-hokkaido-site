@@ -5,9 +5,29 @@
 
 import { AIRBNB_GUEST_FAVORITE_AVERAGE, AIRBNB_STATS, FACILITY_COUNTS } from "@/data/stats";
 
-export type OwnerArea = "sapporo" | "asahikawa" | "miyako";
+/**
+ * 運営代行をお受けするエリア（COZY STAY北海道株式会社は北海道だけ）。
+ * 宮古島の物件は、グループ会社の西原商事株式会社が受け付けている（下の MIYAKO_REFERRAL のリンク先）。
+ */
+export type OwnerArea = "sapporo" | "asahikawa";
 
-export const OWNER_AREAS: OwnerArea[] = ["sapporo", "asahikawa", "miyako"];
+export const OWNER_AREAS: OwnerArea[] = ["sapporo", "asahikawa"];
+
+/** 宮古島の物件のご相談の案内先（西原商事株式会社の運営代行のページ）。 */
+export const MIYAKO_REFERRAL = {
+  text: {
+    ja: "宮古島の物件は、グループ会社の西原商事株式会社が受け付けています。",
+    en: "Properties in Miyakojima are handled by our group company, Nishihara Corporation.",
+  },
+  linkLabel: {
+    ja: "西原商事株式会社の宮古島の運営代行のページ",
+    en: "Nishihara Corporation's Miyakojima property management page",
+  },
+  url: {
+    ja: "https://nishiharacorp.com/miyakojima-management/",
+    en: "https://nishiharacorp.com/en/miyakojima-management/",
+  },
+} as const;
 
 /**
  * 運営代行の受付枠（各エリアの「残り○枠」）。
@@ -16,7 +36,6 @@ export const OWNER_AREAS: OwnerArea[] = ["sapporo", "asahikawa", "miyako"];
 export const OWNER_SLOTS: Record<OwnerArea, number> = {
   sapporo: 5,
   asahikawa: 5,
-  miyako: 5,
 };
 
 /** 第1期の募集数（各エリア）。冒頭の「第1期募集：各エリア○施設」に使います。 */
@@ -76,7 +95,10 @@ export const OWNER_PHOTOS = {
  * 評価・レビュー件数を更新したら、下の OWNER_SHOWCASE_AS_OF（○年○月時点）も直すこと。
  */
 export const OWNER_SHOWCASE: {
-  area: OwnerArea;
+  /** miyako はグループ会社（西原商事株式会社）の宿。カードに「グループ会社 西原商事株式会社の宿」と表示する。 */
+  area: OwnerArea | "miyako";
+  /** グループ会社が運営する宿のときだけ */
+  operatedBy?: "nishihara";
   name: string;
   photo: string;
   /** 写真に写っているもの（alt 文に使う）。冒頭の写真と同じ写真にならないようにすること。 */
@@ -128,6 +150,7 @@ export const OWNER_SHOWCASE: {
     guestFavorite: true,
     bookingAward: true,
     url: "https://airbnb.jp/h/the-villa-miyako",
+    operatedBy: "nishihara",
   },
 ];
 
@@ -143,7 +166,6 @@ export const OWNER_CEO_PHOTO = {
 export const OWNER_AREA_LEADS = [
   { title: { ja: "札幌統括", en: "Sapporo Area Manager" }, name: { ja: "田澤 政信", en: "Masanobu Tazawa" } },
   { title: { ja: "旭川統括", en: "Asahikawa Area Manager" }, name: { ja: "岸 真由美", en: "Mayumi Kishi" } },
-  { title: { ja: "宮古島統括", en: "Miyakojima Area Manager" }, name: { ja: "下里 乃彩", en: "Noa Shimozato" } },
   { title: { ja: "清掃統括", en: "Head of Cleaning" }, name: { ja: "夏堀 美香子", en: "Mikako Natsuhori" } },
 ];
 
