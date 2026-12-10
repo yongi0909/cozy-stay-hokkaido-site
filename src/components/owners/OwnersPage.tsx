@@ -402,6 +402,36 @@ const serif = { fontFamily: "var(--font-serif)" };
 /* セクションの余白（このページ共通）。 */
 const sectionPad = "py-24 lg:py-32 px-5 sm:px-8 lg:px-10";
 
+/**
+ * 文中の西原商事の社名を、西原商事のサイトへのリンク（新しいタブ）にする。文言そのものは変えない。
+ * よくある質問の答えと、運営会社欄で使う。
+ */
+const NISHIHARA = {
+  ja: { name: "西原商事株式会社", url: "https://nishiharacorp.com/", newTab: "（新しいタブで開きます）" },
+  en: { name: "Nishihara Corporation", url: "https://nishiharacorp.com/en/", newTab: " (opens in a new tab)" },
+} as const;
+
+function linkNishihara(text: string, lang: InquiryLang) {
+  const { name, url, newTab } = NISHIHARA[lang];
+  if (!text.includes(name)) return text;
+  return text.split(name).map((part, i) => (
+    <span key={i}>
+      {i > 0 && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener"
+          className="underline underline-offset-2 decoration-gold-500/60 hover:text-navy-600 hover:decoration-navy-600"
+        >
+          {name}
+          <span className="sr-only">{newTab}</span>
+        </a>
+      )}
+      {part}
+    </span>
+  ));
+}
+
 /** 文中の **…** で囲んだ語句を太字にする。 */
 function rich(text: string, strongClass: string) {
   return text.split("**").map((part, i) =>
@@ -981,7 +1011,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                   <span style={serif} className="flex-shrink-0 text-navy-500 text-base font-semibold leading-relaxed">
                     A
                   </span>{" "}
-                  <span className="text-gray-600 text-sm leading-relaxed font-sans pt-0.5">{faq.a}</span>
+                  <span className="text-gray-600 text-sm leading-relaxed font-sans pt-0.5">{linkNishihara(faq.a, lang)}</span>
                 </dd>
               </div>
             ))}
@@ -1011,7 +1041,7 @@ export default function OwnersPage({ lang }: { lang: InquiryLang }) {
                   {row.term}
                 </dt>
                 <dd className="text-sm text-navy-800 font-medium font-sans leading-relaxed">
-                  {row.desc}
+                  {linkNishihara(row.desc, lang)}
                   {row.sub && (
                     <>
                       <br />

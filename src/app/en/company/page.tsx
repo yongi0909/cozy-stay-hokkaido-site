@@ -2,6 +2,7 @@ import Image from "next/image";
 import SectionTitle from "@/components/SectionTitle";
 import StaffCard from "@/components/StaffCard";
 import OfficeCards from "@/components/OfficeCards";
+import GroupLinks from "@/components/GroupLinks";
 
 const companyInfo = [
   { label: "Company Name", value: "COZY STAY HOKKAIDO Co., Ltd." },
@@ -162,6 +163,9 @@ export default function EnCompanyPage() {
           </p>
         </div>
       </section>
+
+      {/* グループの会社とサイト */}
+      <GroupLinks lang="en" />
     </>
   );
 }

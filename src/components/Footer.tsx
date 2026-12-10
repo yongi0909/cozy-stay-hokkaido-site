@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { OFFICES } from "@/data/offices";
+import { GroupFooterLinks } from "@/components/GroupLinks";
 
 const jpNavItems = [
   { href: "/", label: "ホーム" },
@@ -136,8 +137,11 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* グループの会社とサイト（このサイト自身は外す） */}
+        <GroupFooterLinks lang={isEnglish ? "en" : "ja"} />
+
         {/* Copyright */}
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
           <p>© {new Date().getFullYear()} {isEnglish ? "COZY STAY HOKKAIDO Co., Ltd." : "COZY STAY北海道株式会社."} All rights reserved.</p>
           <p>Sapporo / Asahikawa, Hokkaido, Japan</p>
         </div>

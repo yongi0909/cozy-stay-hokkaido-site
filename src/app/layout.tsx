@@ -3,6 +3,7 @@ import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { ORGANIZATION_JSON_LD } from "@/data/group";
 
 const notoSansJP = Noto_Sans_JP({
   weight: ["300", "400", "500", "700"],
@@ -38,6 +39,13 @@ export default function RootLayout({
       <body
         className={`${notoSansJP.variable} ${notoSerifJP.variable} antialiased`}
       >
+        {/* 会社の構造化データ（JSON-LD）。この layout は日本語・英語の全ページに効くので、ここに1つだけ置く。中身は src/data/group.ts */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header />
         <main className="pt-16 lg:pt-20">{children}</main>
         <Footer />

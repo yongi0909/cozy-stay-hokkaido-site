@@ -2,6 +2,7 @@ import Image from "next/image";
 import SectionTitle from "@/components/SectionTitle";
 import StaffCard from "@/components/StaffCard";
 import OfficeCards from "@/components/OfficeCards";
+import GroupLinks from "@/components/GroupLinks";
 
 const companyInfo = [
   { label: "会社名", value: "COZY STAY北海道株式会社" },
@@ -164,6 +165,9 @@ export default function GaishaGaiyoPage() {
           </p>
         </div>
       </section>
+
+      {/* グループの会社とサイト */}
+      <GroupLinks lang="ja" />
     </>
   );
 }
