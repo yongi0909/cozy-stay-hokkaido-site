@@ -16,8 +16,8 @@ import {
 const cardLogoClass: Record<GroupLogoShape, string> = {
   wide: "w-[76%] max-w-[340px] h-auto",
   square: "w-auto h-[112px] lg:h-[136px]",
-  // 縦長（The Villa Miyako）は線が細く小さく見えるので、ロゴの枠の高さいっぱいに近く表示する
-  tall: "w-auto h-[162px] lg:h-[182px]",
+  // The Villa Miyako（正方形型・線が細い）は正方形より少しだけ大きく。枠の上下に余白を残す
+  tall: "w-auto h-[132px] lg:h-[156px]",
 };
 
 function GroupCard({ item, lang }: { item: GroupItem; lang: GroupLang }) {

@@ -90,7 +90,7 @@ export const GROUP_ITEMS: GroupItem[] = [
       en: "Book private villas on Miyakojima, Okinawa (operated by Nishihara Corporation)",
     },
     url: { ja: "https://the-villa-miyako.jp/ja", en: "https://the-villa-miyako.jp/en" },
-    logo: { src: "/images/group/the-villa-miyako-logo.svg", width: 786, height: 126, shape: "wide" },
+    logo: { src: "/images/group/the-villa-miyako-square.svg", width: 681, height: 594, shape: "tall" },
   },
 ];
 
